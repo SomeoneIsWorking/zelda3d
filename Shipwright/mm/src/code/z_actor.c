@@ -2987,7 +2987,7 @@ void Actor_Draw(PlayState* play, Actor* actor) {
     if (GameInteractor_ShouldActorDraw(actor)) {
         // MM3D: draw the registered 3DS CMB instead of the N64 model when one exists;
         // fall through to the vanilla N64 draw otherwise. Central table-driven divert.
-        if (!MM3D_TryDrawActor(play, actor)) {
+        if (!Zelda3D_TryDrawActor(play, actor)) {
             actor->draw(actor, play);
         }
         GameInteractor_ExecuteOnActorDraw(actor);
@@ -4145,11 +4145,11 @@ s16 FaceChange_UpdateBlinking(FaceChange* faceChange, s16 blinkIntervalBase, s16
         // `timer - duration` is positive so this is the default state: "eyes open" face
         faceChange->face = 0;
     } else if ((faceChange->timer - blinkDuration >= -1) || (faceChange->timer < 2)) {
-        // This condition aims to catch both cases where the "[quote removed]" face is needed.
-        // Note that the comparison assumes the duration of the "[quote removed]" phase is 2 frames, irrespective of the
+        // This condition aims to catch both cases where the "eyes half open" face is needed.
+        // Note that the comparison assumes the duration of the "eyes half open" phase is 2 frames, irrespective of the
         // value of `blinkDuration`. The duration for the "eyes closed" phase is `blinkDuration - 4`.
         // For Player's use case `blinkDuration` is 6, so the "eyes closed" phase happens to have
-        // the same duration as each "[quote removed]" phase.
+        // the same duration as each "eyes half open" phase.
         faceChange->face = 1;
     } else {
         // If both conditions above fail, the only possibility left is the "eyes closed" face
