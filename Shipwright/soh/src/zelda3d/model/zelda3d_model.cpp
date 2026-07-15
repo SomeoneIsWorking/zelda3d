@@ -19,7 +19,7 @@
 #include "fast/zelda3d_gl.h"
 #include "zelda3d_model_internal.h" // LoadedModel + loadModel (shared with zelda3d_anim.cpp)
 #include <stb_image.h>
-#include "zelda3d_stairs.h" // procedural stair geometry (gZelda3dStairs, generateStairsGroup, ...)
+#include "../zelda3d_stairs.h" // procedural stair geometry (gZelda3dStairs, generateStairsGroup, ...)
 
 #include <algorithm>
 #include <array>
@@ -331,7 +331,7 @@ static void appendFacialFrames(LoadedModel* out, const std::string& zarPath) {
 // kaidan steps (~7.8u: the texture paints ~11 steps per 128px V-tile and the ramp UV maps
 // ~86 world-Y per V-tile). Now that the steps wear our own tiled stone texture (not the
 // painted kaidan ramp), the rise is no longer pinned to the asset — it's a runtime tunable
-// (RmlUi "[quote removed]" / Zelda3D_SetStairRiserY), so the player can pick larger/smaller
+// (RmlUi "Stair Step Size" / Zelda3D_SetStairRiserY), so the player can pick larger/smaller
 // steps. N = round(rampRiseY / gZelda3dStairRiserY). Default is chunkier than the old 7.8.
 
 // Replace every kaidan ramp group in a freshly-built scene-room model with stepped
@@ -1433,7 +1433,7 @@ int Zelda3D_RoomGroundDeltaAt(int modelId, float x, float z, float* outD) {
 } // extern "C"
 
 
-#include "zelda3d_collision.h"
+#include "../zelda3d_collision.h"
 
 // Generic romfs file read for C callers (e.g. zelda3d_cutscene.cpp).
 // Returns a malloc'd buffer (caller frees) or NULL.
