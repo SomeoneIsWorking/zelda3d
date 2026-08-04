@@ -372,6 +372,18 @@ The remaining queue rows are blocked on identifying WHICH CMB an actor draws. Na
 
 **Measure the actor's N64 draw, then keep the candidate CMB whose HEIGHT, X and Z ratios all agree.**
 
+> [quote removed]
+> [quote removed]
+> [quote removed]
+> [quote removed]
+> [quote removed]
+> [quote removed]
+> [quote removed]
+> [quote removed]
+> [quote removed]
+> [quote removed]
+> [quote removed]
+
 Height, X and Z are three independent estimates of the same scale. The correct mesh makes them agree;
 a wrong one will not. Worked example, measured live:
 
