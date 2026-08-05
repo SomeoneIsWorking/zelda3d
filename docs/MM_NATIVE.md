@@ -79,6 +79,29 @@ This question does NOT block N1/N2 — faithful-first means "get native MM booti
 > [quote removed]
 > [quote removed]
 > [quote removed]
+>
+> [quote removed]
+> [quote removed]
+> [quote removed]
+> [quote removed]
+> [quote removed]
+> [quote removed]
+>
+> [quote removed]
+> [quote removed]
+> [quote removed]
+> [quote removed]
+> [quote removed]
+>
+> [quote removed]
+> [quote removed]
+> [quote removed]
+> [quote removed]
+> [quote removed]
+>
+> [quote removed]
+> [quote removed]
+> [quote removed]
 
 - **N3 — Unify the shell / launcher.** One app entry that runs OoT (existing soh3d) or MM sharing
   one libultraship + renderer. Resolve `Ship::Context` ownership + per-game ResourceManager
