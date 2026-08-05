@@ -63,6 +63,23 @@ This question does NOT block N1/N2 — faithful-first means "get native MM booti
   building against soh3d's (in-tree) libultraship. Drop the 2S2H app shell (BenGui/BenPort main/
   Extractor menu). Verify: MM boots under our build, N64 models, headless/Xvfb + screenshot.
   **Concrete approach + effort scouted 2026-07-01 — see "N2 scouting" below.**
+> [quote removed]
+> [quote removed]
+> [quote removed]
+> [quote removed]
+> [quote removed]
+> [quote removed]
+>
+> [quote removed]
+> [quote removed]
+> [quote removed]
+> [quote removed]
+> [quote removed]
+>
+> [quote removed]
+> [quote removed]
+> [quote removed]
+
 - **N3 — Unify the shell / launcher.** One app entry that runs OoT (existing soh3d) or MM sharing
   one libultraship + renderer. Resolve `Ship::Context` ownership + per-game ResourceManager
   registries + `.otr`/`.o2r` archive multiplexing (or settle on per-game process). This is where
