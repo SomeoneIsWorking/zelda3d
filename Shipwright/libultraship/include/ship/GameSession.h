@@ -7,6 +7,7 @@
 namespace Ship {
 
 class Config;
+class Console;
 class ConsoleVariable;
 class ControlDeck;
 class ResourceManager;
@@ -17,7 +18,7 @@ class ResourceManager;
  * Ship::Context conflated two different lifetimes, and that conflation is what blocked running two
  * games in one process (docs/MM_NATIVE.md N3). Measured, not assumed: `zelda3d --run-sequence mm,oot`
  * showed OoT inheriting MM's ResourceManager, Configuration, ConsoleVariables and ControlDeck, because
- * every Context::Init* opens with "[quote removed]" and there was only ever one set
+ * every Context::Init* opens with "if it already exists, return true" and there was only ever one set
  * of members to test. The engine rows it also inherited -- Window, Console -- are correct to share;
  * that is the entire point of one libultraship.so.
  *
@@ -30,7 +31,7 @@ class ResourceManager;
  *   - the archive + mods paths, and the app name/short name the whole lot is keyed by
  *
  * Context owns exactly one of these at a time and every Context accessor forwards to it, so no call
- * site changes: GetResourceManager() still answers "[quote removed]", it just now has a defined
+ * site changes: GetResourceManager() still answers "the running game's", it just now has a defined
  * answer to "which game". Attaching a different game ends the previous session and begins a new one.
  *
  * NOT yet split, and deliberately named rather than left to be discovered: Audio and Console are both
@@ -55,7 +56,7 @@ class GameSession {
     /**
      * @brief Record that a per-game subsystem was installed BY THIS SESSION, and ask afterwards.
      *
-     * This exists so the "[quote removed]" check tests a fact instead of
+     * This exists so the "did a core inherit the previous game's state" check tests a fact instead of
      * a hand-written label. A guard that simply sees a non-null member cannot tell the two apart:
      * within one game's startup `InitConfiguration` and `InitConsoleVariables` are genuinely called
      * twice, and the second call is ordinary idempotence -- while the SAME non-null member for a
@@ -73,6 +74,7 @@ class GameSession {
     const std::string& GetConfigFilePath() const;
 
     std::shared_ptr<Config> mConfig;
+    std::shared_ptr<Console> mConsole;
     std::shared_ptr<ConsoleVariable> mConsoleVariables;
     std::shared_ptr<ResourceManager> mResourceManager;
     std::shared_ptr<ControlDeck> mControlDeck;
