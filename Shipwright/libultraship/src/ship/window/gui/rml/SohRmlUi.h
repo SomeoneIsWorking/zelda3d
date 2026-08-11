@@ -105,13 +105,13 @@ class SohRmlUi {
      * @brief Hit-test report for the launcher: for EVERY actionable row, its screen box and which
      *        element RmlUi actually returns at that row's centre.
      *
-     * The question this exists to answer is "[quote removed]", and the only
+     * The question this exists to answer is "why did clicking that row do nothing", and the only
      * honest answer names what IS under the cursor — an invisible sibling that overlaps the row
      * hit-tests exactly like a working row until something reports the element by name. So the
      * report always states its denominator (rows examined) and, for each row, whether the element
      * at its centre is the row itself, a descendant of it (still a hit), or something else (the
      * occluder, named). A launcher that is not up says so rather than returning an empty report
-     * that reads like "[quote removed]".
+     * that reads like "no problem found".
      *
      * @param out      buffer to fill with the human-readable report (always NUL-terminated)
      * @param outSize  size of @p out
@@ -124,6 +124,19 @@ class SohRmlUi {
     void ToggleVisible() {
         SetVisible(!mVisible);
     }
+    /**
+     * Activate the ESC menu row whose label contains `needle` (case-insensitive), through the same
+     * focus + ActivateFocused path a controller "A" takes.
+     *
+     * Exists because the alternative for driving a row headlessly is `menuclick <x> <y>` with
+     * coordinates guessed from the layout -- and a guessed click that lands on the wrong row, or on
+     * nothing, still "works". Naming the row is what makes the test say what it tested.
+     *
+     * Writes a one-line result into `out` either way, and a MISS carries its denominator: how many
+     * rows were scanned and what the first few of them were. "no such row" and "the menu was not
+     * open" have to be distinguishable, or a green run means nothing.
+     */
+    void ActivateRowByLabel(const char* needle, char* out, int outSize);
 
   private:
     // Move keyboard/controller focus through the document's focusable elements (RmlUi Tab order).
