@@ -170,7 +170,7 @@ Csab::Csab(std::vector<uint8_t> data) : mData(std::move(data)) {
     // CSAB has two header layouts (noclip OcarinaOfTime3D/csab.ts): Ocarina/OoT3D = subversion 3,
     // Majora/MM3D = subversion 5. The header field offsets and anod-table base differ, AND SO DOES
     // THE TRACK RECORD -- see parseTrackMm3d. This comment used to claim the track encoding was
-    // "[quote removed]", which was false and silently discarded
+    // "identical, so the rest of the parser is shared", which was false and silently discarded
     // 100% of MM3D's tracks (168803 of them across 3237 clips): MM3D's type byte does not sit where
     // OoT3D's u32 type does, so every track fell into the CONSTANT/unknown branch and every skinned
     // MM actor stood in its bind pose forever while the playhead advanced. The anod node layout
@@ -212,6 +212,10 @@ const Csab::AnimNode* Csab::nodeForBone(int boneId) const {
 
 float Csab::animFrame(float frame) const {
     float last = (float)mDuration;
+    // A zero/negative duration would make the REPEAT loop below subtract nothing forever. mDuration
+    // is duration+1 and so should never be <= 0, but the cost of being wrong here is a HANG in the
+    // render path rather than a wrong pose, which is not a trade worth leaving open.
+    if (!(last > 0.0f)) return 0.0f;
     while (frame > last) frame -= last; // REPEAT
     return frame;
 }
