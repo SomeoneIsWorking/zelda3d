@@ -667,7 +667,7 @@ GfxRenderingAPISdl3Gpu::~GfxRenderingAPISdl3Gpu() {
     // Step trace for teardown, gated on the backend's existing debug flag. This destructor spent the
     // project's whole life unreachable -- OoT's DeinitOTR calls _exit(0), so static destructors never
     // ran -- and the first time a core unwound and returned (MM, through the launcher) it aborted with
-    // a glibc "double free or corruption (!prev)" somewhere inside these ~15 release loops. A bare
+    // a glibc "[quote removed]" somewhere inside these ~15 release loops. A bare
     // backtrace cannot name which one: the binary is -O2/NDEBUG with no line info and the system SDL3
     // exports a single symbol, so both addr2line and nm resolve to nothing. Each step names itself
     // BEFORE the call it is about to make, so the last line printed is the one that died.
@@ -686,6 +686,13 @@ GfxRenderingAPISdl3Gpu::~GfxRenderingAPISdl3Gpu() {
         g_activeSdl3GpuApi = nullptr;
     // Release the folded-in renderer subsystems while the device is still alive (their GPU resources
     // are owned by the device and freed at SDL_DestroyGPUDevice below — same as before the fold).
+    // Hand back what the model renderer owns FIRST, while the device is still alive. The comment
+    // above used to claim SDL_DestroyGPUDevice would take care of it; the validation layer counted 409
+    // objects still alive at vkDestroyDevice and said otherwise (docs/issues/0009).
+    step("mSoh3d.releaseGpuResources");
+    if (mSoh3d) {
+        mSoh3d->releaseGpuResources(&NoteGpuRelease);
+    }
     step("mSoh3d.reset");
     mSoh3d.reset();
     step("mHud.reset");
