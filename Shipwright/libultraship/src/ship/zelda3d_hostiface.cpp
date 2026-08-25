@@ -34,7 +34,7 @@ extern "C" void Zelda3D_SetGameHooks(const Zelda3DGameHooks* hooks) {
     sHooks = *hooks;
 }
 
-// Unregistered returns 0 = "[quote removed]", the same answer the pre-seam build gave for a game
+// Unregistered returns 0 = "debug input off", the same answer the pre-seam build gave for a game
 // with no OoT3D layer. A neutral default, not a swallowed error: having no hooks is a valid state
 // (see the header), so there is nothing here to report.
 extern "C" int Zelda3D_HostDbgInputEnabled(void) {
@@ -53,8 +53,8 @@ extern "C" void Zelda3D_HostHudFlushPoint(void) {
     }
 }
 
-extern "C" void Zelda3D_HostMeasureResult(int key, float height) {
+extern "C" void Zelda3D_HostMeasureResult(int key, float height, float footprintX, float footprintZ) {
     if (sHooks.measureResult != nullptr) {
-        sHooks.measureResult(key, height);
+        sHooks.measureResult(key, height, footprintX, footprintZ);
     }
 }
