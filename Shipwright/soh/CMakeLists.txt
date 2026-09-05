@@ -217,10 +217,9 @@ if(NOT CMAKE_SYSTEM_NAME MATCHES "NintendoSwitch|CafeOS")
         "soh/Extractor/*.h"
         "soh/Extractor/*.hpp"
     )
-    file(GLOB ZELDA3D_SHARED_EXTRACTOR_SOURCES CONFIGURE_DEPENDS
-        "${ZELDA3D_SHARED_DIR}/extractor/*.c"
-        "${ZELDA3D_SHARED_DIR}/extractor/*.cpp"
-        "${ZELDA3D_SHARED_DIR}/extractor/*.h"
+    set(ZELDA3D_SHARED_EXTRACTOR_SOURCES
+        "${ZELDA3D_SHARED_DIR}/extractor/Extract.cpp"
+        "${ZELDA3D_SHARED_DIR}/extractor/Extract.h"
     )
 else()
     file(GLOB_RECURSE soh__Extractor RELATIVE ${CMAKE_CURRENT_SOURCE_DIR} CONFIGURE_DEPENDS
@@ -373,7 +372,7 @@ target_link_libraries(soh_core PRIVATE soh_settings)
 # There is NO soh executable. OoT ships only as the core above, because the project builds exactly
 # one program: the zelda3d launcher, which dlopens whichever game the user picked. A second
 # executable that ran OoT directly would be a second way to start the game, with its own entry
-# point, its own asset lookup and its own answer to "[quote removed]"
+# point, its own asset lookup and its own answer to "what happens when you choose Majora's Mask"
 # (it had to exec a third binary) -- three programs to keep in agreement instead of one.
 #
 # ${PROJECT_NAME} below therefore names the CORE, not an executable: everything that used to attach

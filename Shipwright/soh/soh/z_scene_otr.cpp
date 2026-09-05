@@ -217,13 +217,7 @@ bool Scene_CommandObjectList(PlayState* play, SOH::ISceneCommand* cmd) {
 
     s32 i;
     s32 j;
-    s32 k;
-    // s16* objectEntry = SEGMENTED_TO_VIRTUAL(cmd->objectList.segment);
-    s16* objectEntry = (s16*)cmdObj->GetRawPointer();
-
-    k = 0;
-    i = play->objectCtx.unk_09;
-
+    size_t k;
     // Loop until a mismatch in the object lists
     // Then clear all object ids past that in the context object list and kill actors for those objects
     for (i = play->objectCtx.unk_09, k = 0; i < play->objectCtx.num; i++, k++) {
@@ -413,7 +407,7 @@ bool Scene_CommandAlternateHeaderList(PlayState* play, SOH::ISceneCommand* cmd) 
     // `cutsceneIndex`, so a conditional cutscene trigger can ask for a header the scene does not
     // have. `operator[]` past the end is UB, and it crashed: warping to entrance 0x109 (Zora's
     // Domain), whose Cutscene_HandleConditionalTriggers sets cutsceneIndex 0xfff3, SIGSEGV'd here
-    // inside Play_Init. Out of range is therefore mapped onto the SAME "[quote removed]"
+    // inside Play_Init. Out of range is therefore mapped onto the SAME "there is no specified data"
     // path as a NULL entry, which is the faithful translation rather than a new behaviour.
     const auto headerAt = [cmdHeaders](size_t i) -> SOH::Scene* {
         if (i >= cmdHeaders->headers.size()) {
@@ -518,9 +512,7 @@ bool (*sceneCommands[])(PlayState*, SOH::ISceneCommand*) = {
 s32 OTRScene_ExecuteCommands(PlayState* play, SOH::Scene* scene) {
     SOH::SceneCommandID cmdCode;
 
-    for (int i = 0; i < scene->commands.size(); i++) {
-        auto sceneCmd = scene->commands[i];
-
+    for (const auto& sceneCmd : scene->commands) {
         if (sceneCmd == nullptr) // UH OH
             continue;
 
