@@ -118,6 +118,18 @@ POSE column is noted. **Last swept 2026-07-15T12:36Z.**
 > [quote removed]
 > [quote removed]
 > [quote removed]
+>
+> [quote removed]
+> [quote removed]
+> [quote removed]
+> [quote removed]
+> [quote removed]
+> [quote removed]
+> [quote removed]
+> [quote removed]
+> [quote removed]
+> [quote removed]
+> [quote removed]
 
 ### Gameplay scene parity (Kokiri Forest) — closed 2026-07-22
 
