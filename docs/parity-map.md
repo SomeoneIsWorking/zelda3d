@@ -100,10 +100,24 @@ POSE column is noted. **Last swept 2026-07-15T12:36Z.**
 |---|---|---|---|---|
 | MM Link idle / walk / run via `Zelda3D_PlayerForce*` hooks | CLOSED-parity (by-construction) | Force* hook installs the literal RE'd body of the real installer (`func_80839E74`/`func_8083A794`) — verified by reading the installer, no external oracle exists yet | `f5740ff1` | 2026-07-15 |
 
-> MM parity is "by construction" (matches the decomp source it was ported from), NOT oracle-verified
-> against MM3D visuals — no MM3D player oracle exists yet. This is a weaker CLOSED than the OoT rows;
-> a real MM3D A/B would upgrade it. It is closed only in the sense "the ported state = the decomp's
-> state"; the whole MM visual-parity surface is OPEN.
+> [quote removed]
+> [quote removed]
+> [quote removed]
+> [quote removed]
+> [quote removed]
+> [quote removed]
+> [quote removed]
+>
+> [quote removed]
+> [quote removed]
+> [quote removed]
+> [quote removed]
+>
+> [quote removed]
+> [quote removed]
+> [quote removed]
+> [quote removed]
+> [quote removed]
 
 ### Gameplay scene parity (Kokiri Forest) — closed 2026-07-22
 
