@@ -49,14 +49,25 @@ extern "C" {
 /// no fog is the honest answer when the window is unknown.
 void Mm3d_UpdateFogWindow(PlayState* play);
 
+/**
+ * Re-capture the blend schedule on frames where MM's time-based branch did NOT run.
+ *
+ * The capture inside `Environment_UpdateLights` lives in the time-based branch, which only runs when
+ * `lightMode == LIGHT_MODE_TIME` and no light-setting override is set. Everywhere else the shared
+ * schedule silently keeps a stale value and the fog window is built from it. Call this from
+ * `Environment_UpdateLights` after the light-settings block and before the `lightBlendEnabled = true`
+ * that follows it.
+ */
+void Mm3d_CaptureEnvBlendForNonTimePath(PlayState* play);
+
 /// Diagnostics: whether the fog window was installed this frame, and the values it used.
 bool Mm3d_QueryFogWindow(float* outFogNear, float* outFogFar, float* outZFar, float* outCameraNear);
 
 /**
  * The recovered 3DS fog distances for one slot of one scene, straight from the generated table.
  *
- * The independent read. `Mm3d_QueryFogWindow` answers "[quote removed]", which has been
- * through the capture, the blend and the feed; this answers "[quote removed]",
+ * The independent read. `Mm3d_QueryFogWindow` answers "what did the renderer get", which has been
+ * through the capture, the blend and the feed; this answers "what does the recovered 3DS record say",
  * which has not. A diagnostic that only reports the first cannot tell a correct value from a
  * same-shaped wrong one, so callers are expected to compare the two.
  *
