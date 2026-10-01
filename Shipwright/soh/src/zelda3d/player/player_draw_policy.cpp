@@ -68,7 +68,7 @@ extern "C" int Zelda3D_LinkAnimSrc(void) {
     if (gZelda3dLinkAnimSrc < 0) {
         const char* v = getenv("ZELDA3D_LINK_SRC");
         // DEFAULT = 3DS own-CSAB: Zelda3D is a graphical port of OoT3D, so Link plays the OoT3D rig's
-        // OWN CSABs (1-1 parity). The former blocker — the named-CSAB path being "[quote removed]" —
+        // OWN CSABs (1-1 parity). The former blocker — the named-CSAB path being "blind to walk/run" —
         // is fixed (#117 Zelda3D_LinkWalkRunGate selects nml_walk_free/nml_run_free by speedXZ). The N64
         // jointTable-retarget path is retained as a fallback/debug mode only (env "n64"/"1", REPL
         // `linksrc n64`). env "n64"/"1" -> N64 retarget; anything else -> 3DS own-CSAB.
@@ -82,10 +82,10 @@ extern "C" int Zelda3D_LinkAnimSrc(void) {
 
 // #88 "weird yawn" / wrong idle fidget — PREMISE FALSIFIED, DO NOT RE-CHASE (measured 2026-07-23,
 // live oracle vs live game at Kokiri 0xEE; oot3d-decomp/docs/player_port.md "#88", journal
-// debug_journal/2026-07-23-88-idle-fidget-premise-falsified.md).
+// ).
 //
-// The DEFAULT IDLE is not a yawn. The decomp note that started this ("[quote removed]"
-) mis-read a raw table index: animId 0x50 is `nml_wait_free`, the neutral standing
+// The DEFAULT IDLE is not a yawn. The decomp note that started this ("default idle table @0x53a5f8
+// {0x50=yawn,...}") mis-read a raw table index: animId 0x50 is `nml_wait_free`, the neutral standing
 // idle, and no clip is NAMED yawn/akubi/stretch. OoT3D's
 // Player_GetIdleAnim table {0x50,0x58,0x58,0x119} = {nml_wait_free, nml_wait, nml_wait, ft_wait_long}
 // is byte-identical to N64's D_80853914[PLAYER_ANIMGROUP_wait]. So the idle path here needs no change:
@@ -93,8 +93,8 @@ extern "C" int Zelda3D_LinkAnimSrc(void) {
 // and OoT3D's inlined twin (004ba538) is faithful to that N64 code for every reachable plain idle —
 // including the -6.0f LinkAnimation_Change morph, which N64 already does.
 //
-// CORRECTION (2026-07-23, #201d): the older wording here — "[quote removed]"
-— was wrong and sent the next session hunting a nonexistent bug.
+// CORRECTION (2026-07-23, #201d): the older wording here — "a scan of all 582 player anim names finds
+// no yawn/akubi/stretch clip AT ALL" — was wrong and sent the next session hunting a nonexistent bug.
 // The yawn/stretch fidget DOES exist: it is `wait_typeD_20f` / `waitF_typeD_20f`, N64
 // sFidgetAnimations FIDGET_STRETCH_1..3 — Grezzo simply did not put "yawn" in the filename, and its
 // yawning FACE lives in the sibling `wait_typeD_20f.faceb` (eye 7 = squeezed shut over frames 19..38,
@@ -113,7 +113,7 @@ extern "C" int Zelda3D_LinkAnimSrc(void) {
 //
 // SAMPLING TRAP (cost this session an hour): idle re-picks only fire on animDone, ~130-280 frames
 // apart. A short capture (n<=3 picks) shows ONLY the look-around fidget and reads as a hard divergence
-// ("[quote removed]") — it is small-n noise. Any idle-distribution claim
+// ("OoT3D suppresses the tunic/tap-feet fidgets") — it is small-n noise. Any idle-distribution claim
 // needs >=20 fidget picks per side.
 //
 // Two genuine 3DS-only deltas exist in 004ba538 but are INERT at a reachable idle and are NOT this

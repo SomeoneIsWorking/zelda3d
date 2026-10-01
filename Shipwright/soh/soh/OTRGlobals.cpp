@@ -222,7 +222,7 @@ OTRGlobals::OTRGlobals() {
     // (the window is engine-lifetime and shared on purpose) -- so the Context never took ownership,
     // this local shared_ptr became the sole owner, and destroying it at end of scope ran
     // ~Fast3dWindow -> Fast::Interpreter::Destroy on the process-global renderer state. Measured:
-    // SIGSEGV immediately after "[quote removed]".
+    // SIGSEGV immediately after "OTRGlobals constructor complete".
     //
     // What is per-game here is not the window but its GuiWindow list, so the adopt path installs
     // THIS game's windows into the existing Gui (Context::BeginGameSession cleared the previous
@@ -558,7 +558,7 @@ extern "C" int InitOTR(int argc, char* argv[]) {
         // an asset is missing or corrupt, which is exactly the case a gate cannot arrange without
         // moving the user's ROMs around -- so without this hook the return-instead-of-exit contract
         // would ship untested, which is how it silently reverts to exit() the next time someone
-        // touches the boot chain. tools/zelda3d_sequence.sh --bootfail drives it.
+        // touches the boot chain. ZELDA3D_BOOTFAIL_TEST=1 drives it.
         if (const char* e = std::getenv("ZELDA3D_BOOTFAIL_TEST"); e != nullptr && e[0] == '1') {
             throw Zelda3D::CoreBootError("ZELDA3D_BOOTFAIL_TEST=1 -- deliberate failure, exercising the "
                                          "return-to-launcher path");

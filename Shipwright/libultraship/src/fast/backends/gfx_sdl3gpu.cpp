@@ -630,7 +630,7 @@ GfxRenderingAPISdl3Gpu::GfxRenderingAPISdl3Gpu(GfxWindowBackendSDL3* windowBacke
 // happened to flush the queue, never the release that queued the handle twice.
 //
 // So the accounting lives HERE, at the release, where the offender is still on the stack. It reports
-// pass or fail with the denominator -- "[quote removed]" is the only form of
+// pass or fail with the denominator -- "released N handles, 0 released twice" is the only form of
 // "no duplicates" that can be distinguished from an instrument that looked at nothing.
 static std::unordered_map<const void*, const char*> sGpuReleasedHandles;
 static size_t sGpuReleaseCount = 0;
@@ -687,7 +687,7 @@ GfxRenderingAPISdl3Gpu::~GfxRenderingAPISdl3Gpu() {
     // Step trace for teardown, gated on the backend's existing debug flag. This destructor spent the
     // project's whole life unreachable -- OoT's DeinitOTR calls _exit(0), so static destructors never
     // ran -- and the first time a core unwound and returned (MM, through the launcher) it aborted with
-    // a glibc "[quote removed]" somewhere inside these ~15 release loops. A bare
+    // a glibc "double free or corruption (!prev)" somewhere inside these ~15 release loops. A bare
     // backtrace cannot name which one: the binary is -O2/NDEBUG with no line info and the system SDL3
     // exports a single symbol, so both addr2line and nm resolve to nothing. Each step names itself
     // BEFORE the call it is about to make, so the last line printed is the one that died.
@@ -708,7 +708,7 @@ GfxRenderingAPISdl3Gpu::~GfxRenderingAPISdl3Gpu() {
     // are owned by the device and freed at SDL_DestroyGPUDevice below — same as before the fold).
     // Hand back what the model renderer owns FIRST, while the device is still alive. The comment
     // above used to claim SDL_DestroyGPUDevice would take care of it; the validation layer counted 409
-    // objects still alive at vkDestroyDevice and said otherwise (docs/issues/0009).
+    // objects still alive at vkDestroyDevice and said otherwise.
     step("mSoh3d.releaseGpuResources");
     if (mSoh3d) {
         mSoh3d->releaseGpuResources(&NoteGpuRelease);
@@ -2343,9 +2343,9 @@ void GfxRenderingAPISdl3Gpu::DrawTriangles(float bufVbo[], std::size_t bufVboLen
     op.scissor = sc;
 
     SgUboData ubo{};
-    // Test harnesses (tools/render_unify_corpus_sweep.py, tools/unified_ab_sweep.py) pin this so
-    // the frame_count-seeded alpha-dither noise (RAND_NOISE above) is bit-identical between two
-    // captures being pixel-diffed; without it, dither alone fails any raw LSB comparison.
+    // ZELDA3D_FREEZE_NOISE_FRAME pins this so the frame_count-seeded alpha-dither noise (RAND_NOISE
+    // above) is bit-identical between two captures being pixel-diffed; without it, dither alone
+    // fails any raw LSB comparison.
     static const char* freezeStr = getenv("ZELDA3D_FREEZE_NOISE_FRAME");
     ubo.frame_count = freezeStr != nullptr ? atoi(freezeStr) : (int32_t)mFrameCount;
     ubo.noise_scale = mCurrentNoiseScale;

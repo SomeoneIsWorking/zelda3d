@@ -46,7 +46,7 @@
 namespace Ship {
 std::unique_ptr<Context> Context::mContext;
 
-// Every Context::Init* below opens with "[quote removed]". For ONE
+// Every Context::Init* below opens with "if this subsystem already exists, return true". For ONE
 // game that is harmless idempotence. For a SECOND game core it used to be silent wrong state, and the
 // return value was the trap: returning true makes Context::Init's aggregate && chain report complete
 // success while none of the second game's own subsystems were installed.
@@ -81,8 +81,8 @@ enum class SubsystemLifetime {
 };
 
 // A skip is reported against a FACT, not against the label above: `session` records which subsystems
-// IT installed, so "[quote removed]" is ordinary idempotence while "[quote removed]"
-is a core running on the previous game's state.
+// IT installed, so "skipped and this session installed it" is ordinary idempotence while "skipped and
+// it did not" is a core running on the previous game's state.
 //
 // That distinction is not theoretical. The first version of this check trusted the label alone and
 // reported two INHERITED errors -- InitConfiguration and InitConsoleVariables -- on a run where the
@@ -155,7 +155,7 @@ Context::~Context() {
     // reference -- the registry is its only owner. So when a core calls exit() (MM's RunExtract
     // does), the exit handlers run spdlog's registry destructor and free that logger, and this line
     // then reads it. ASAN names it; without ASAN the read lands in freed-but-mapped memory and says
-    // nothing. See docs/issues/0017.
+    // nothing.
     //
     // mLogger->flush() further down is a different matter and is safe: that one is a Context MEMBER,
     // so its shared_ptr keeps the object alive whatever the registry does.
@@ -186,7 +186,7 @@ Context::~Context() {
     // exit() during early boot (every extraction-failure popup does) tears down a Context whose
     // InitLogging never ran, so mLogger is null and the unguarded flush() was a null dereference --
     // ASAN reports it as a SEGV on the zero page one line after the use-after-free above. Anything
-    // this destructor touches has to be treated as "[quote removed]".
+    // this destructor touches has to be treated as "may never have been created".
     if (mLogger != nullptr) {
         mLogger->flush();
     }
@@ -234,7 +234,7 @@ void Context::EarlyLogToStderr() {
         // is how you know the defect is the OWNERSHIP and not any particular log statement.
         //
         // Cores call exit() from a dozen places (every extraction-failure popup in both games), so
-        // "[quote removed]" is the right rule but not one this can depend on. An owning
+        // "never exit() from a core" is the right rule but not one this can depend on. An owning
         // reference that is never released is: it costs one logger for the process lifetime and
         // makes the default logger outlive every destructor that might use it, on every path.
         static auto* sKeepAlive = new std::shared_ptr<spdlog::logger>(_early);
@@ -595,7 +595,7 @@ bool Context::InitConsole() {
     }
 
     // Say the count out loud. The command registry is per-game while the window that owns the
-    // engine's commands is not, so "[quote removed]" is a
+    // engine's commands is not, so "this game's console came up with only its own commands" is a
     // silent failure otherwise -- nothing downstream would report it until someone typed `help`.
     const bool consoleWindowUp =
         mWindow != nullptr && mWindow->GetGui() != nullptr && mWindow->GetGui()->GetGuiWindow("Console") != nullptr;
@@ -778,8 +778,8 @@ std::string Context::GetShortName() const {
     return mSession->GetShortName();
 }
 
-// Set by the launcher to the directory of the game core it loaded; empty means "[quote removed]"
-, which is what a directly-run soh.elf / mm.elf wants. See SetAppBundlePath.
+// Set by the launcher to the directory of the game core it loaded; empty means "derive from the
+// executable", which is what a directly-run soh.elf / mm.elf wants. See SetAppBundlePath.
 static std::string sAppBundlePathOverride;
 
 // Called by the launcher immediately before each core's run(). The exit request belongs to a RUN,
@@ -787,7 +787,7 @@ static std::string sAppBundlePathOverride;
 // that ends by requesting exit leaves the request latched for whoever runs next.
 //
 // This lived in BeginGameSession, which only fires when a DIFFERENT game attaches -- so it covered
-// oot -> mm and missed oot -> oot entirely. That is exactly the ESC menu's "[quote removed]"
+// oot -> mm and missed oot -> oot entirely. That is exactly the ESC menu's "Return to Launcher"
 // path: the OoT core ended with `quit` latched, the launcher loaded the OoT core again, and its
 // graph loop read the flag on its first frame and unwound. Every observable said success -- the row
 // activated, the core returned 0, the launcher started the next one -- and the chooser never

@@ -14,12 +14,20 @@
 // behaviors/actor/gerudo_white.cpp — see gerudo_white.h for the declarations used below).
 
 // Non-const so the REPL can tune worldScale/groundOffset live.
+// Designated initializers: the struct's field order is chosen for padding, not for reading, so
+// a positional row would silently bind the wrong value to the wrong field.
 Zelda3D_ModelEntry sModelTable[4] = {
-    { ACTOR_OBJ_TSUBO, "pot", ZELDA3D_POT_WORLD_SCALE, 3, NULL, 0.0f, NULL, NULL, 0 },
-    { ACTOR_OBJ_KIBAKO2, "kibako", ZELDA3D_KIBAKO_WORLD_SCALE, 1, NULL, 0.0f, NULL, NULL, 0 },
-    { ACTOR_EN_KUSA, "kusa", 0.5f, 2, NULL, 0.0f, NULL, NULL, 0 }, // bush (scale tuned live via REPL)
-    { ACTOR_EN_GE1, "geldwoman", ZELDA3D_GELDWOMAN_WORLD_SCALE, 0, "ge1_s_wait", ZELDA3D_GELDWOMAN_GROUND_OFFSET,
-      Zelda3D_ResolveAnim_EnGe1, Zelda3D_Joints_EnGe1, 1 },
+    { .name = "pot", .worldScale = ZELDA3D_POT_WORLD_SCALE, .glModelId = 3, .actorId = ACTOR_OBJ_TSUBO },
+    { .name = "kibako", .worldScale = ZELDA3D_KIBAKO_WORLD_SCALE, .glModelId = 1, .actorId = ACTOR_OBJ_KIBAKO2 },
+    { .name = "kusa", .worldScale = 0.5f, .glModelId = 2, .actorId = ACTOR_EN_KUSA }, // scale tuned live via REPL
+    { .name = "geldwoman",
+      .anim = "ge1_s_wait",
+      .resolveAnim = Zelda3D_ResolveAnim_EnGe1,
+      .resolveJoints = Zelda3D_Joints_EnGe1,
+      .worldScale = ZELDA3D_GELDWOMAN_WORLD_SCALE,
+      .groundOffset = ZELDA3D_GELDWOMAN_GROUND_OFFSET,
+      .n64anim = 1,
+      .actorId = ACTOR_EN_GE1 },
 };
 
 // Per-ACTOR forced CMB override. Some ZARs hold multiple CMBs — one per actor sharing the
@@ -36,8 +44,6 @@ Zelda3D_ModelEntry sModelTable[4] = {
 //     `params >> 12` in N64 z_obj_syokudai.c:263 (Golden/Timed/Wooden) — the same actor draws
 //     three DIFFERENT display lists at N64 time, so on OoT3D it must pick different CMBs from
 //     zelda_syokudai.zar (syokudai_gn / syokudai_model / syokudai_ki_model) per bucket.
-//
-// Verified structurally by tools/en_tg_cmb_close_test.py + tools/syokudai_cmb_close_test.py.
 
 static Zelda3D_ActorForcedAutoSlot sActorForcedAuto[] = {
     // Dancing couple (peer EN_MU keeps marketpeople.cmb via default AUTO).
@@ -173,7 +179,7 @@ static Zelda3D_ActorForcedAutoSlot sActorForcedAuto[] = {
     //           1200x1200 X/Y, tying at spread 1.00x). It DRAWS -- `submitted` reports 4584 submissions.
     //           It was briefly reverted on a 0-pixel reading, which was a FALSE NEGATIVE: the pixel check
     //           cannot see this prop from any camera tried (a closed shutter sits flush in its wall), and
-    //           "no pixels"[quote removed]"not drawn". Mesh IDENTITY is still name-based and unproven;
+    //           "no pixels" was mistaken for "not drawn". Mesh IDENTITY is still name-based and unproven;
     //           what is now proven is that the routing is not deleting the door.
     //   bwall   NOT ROUTED. Its model resolves as SKINNED, so it takes the bone-length scale path and
     //           never produces a bbox measurement (n64h=0 foot=0x0) -- this identification method cannot
@@ -224,7 +230,7 @@ static Zelda3D_ActorForcedAutoSlot sActorForcedAuto[] = {
     { ACTOR_BG_DDAN_JD, 0, 0, "ddanh_jd", 0, { 0 } },
     // Unrouted leftover in that ZAR: l_tikaori_model. No actor name matches it, so it is deliberately
     // left alone rather than guessed onto an actor. (l_hasigotome_model was on this list until
-    // 2026-07-30, described as "[quote removed]" -- it is the Bg_Mori_Hashigo CLASP and is now
+    // 2026-07-30, described as "a ladder variant/stop" -- it is the Bg_Mori_Hashigo CLASP and is now
     // routed above. The lesson: a leftover is a lead, not a dead end. Reading the actor's DL SWITCH
     // found its owner where reading CMB names alone had not.)
     //
@@ -247,7 +253,7 @@ static Zelda3D_ActorForcedAutoSlot sActorForcedAuto[] = {
     // translucent set and the XLU draw set have the same size and membership is the corroboration;
     // within the set, block-vs-platform is separated by shape: ice_ice is near-cubic
     // (950 x 1005 x 945) like the block, ice_ice3 is wide and 3-group (1499 x 1027 x 1507) like the
-    // "[quote removed]", and ice_wall is the sheet.
+    // "complex structure that can be climbed", and ice_wall is the sheet.
     //
     // THE BLOCK MESH NEEDS THREE SLOTS, NOT ONE, and this row is where that mechanism limit first
     // bites. A slot stores ONE derived scale, and that scale is measured off the N64 draw *including

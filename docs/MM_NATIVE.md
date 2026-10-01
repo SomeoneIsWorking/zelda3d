@@ -57,441 +57,437 @@ This question does NOT block N1/N2 — faithful-first means "get native MM booti
   building against soh3d's (in-tree) libultraship. Drop the 2S2H app shell (BenGui/BenPort main/
   Extractor menu). Verify: MM boots under our build, N64 models, headless/Xvfb + screenshot.
   **Concrete approach + effort scouted 2026-07-01 — see "N2 scouting" below.**
-> [quote removed]
-> [quote removed]
-> [quote removed]
-> [quote removed]
-> [quote removed]
-> [quote removed]
->
-> [quote removed]
-> [quote removed]
-> [quote removed]
-> [quote removed]
-> [quote removed]
->
-> [quote removed]
-> [quote removed]
-> [quote removed]
->
-> [quote removed]
-> [quote removed]
-> [quote removed]
-> [quote removed]
-> [quote removed]
-> [quote removed]
->
-> [quote removed]
-> [quote removed]
-> [quote removed]
-> [quote removed]
-> [quote removed]
->
-> [quote removed]
-> [quote removed]
-> [quote removed]
-> [quote removed]
-> [quote removed]
->
-> [quote removed]
-> [quote removed]
-> [quote removed]
-> [quote removed]
-> [quote removed]
-> [quote removed]
-> [quote removed]
->
-> [quote removed]
-> [quote removed]
-> [quote removed]
->
-> [quote removed]
-> [quote removed]
-> [quote removed]
-> [quote removed]
-> [quote removed]
-> [quote removed]
-> [quote removed]
->
-> [quote removed]
-> [quote removed]
-> [quote removed]
-> [quote removed]
-> [quote removed]
-> [quote removed]
-> [quote removed]
->
-> [quote removed]
->
-> [quote removed]
->    [quote removed]
->    [quote removed]
->    [quote removed]
->    [quote removed]
->    [quote removed]
-> [quote removed]
->    [quote removed]
->    [quote removed]
->    [quote removed]
->    [quote removed]
->    [quote removed]
->
-> [quote removed]
-> [quote removed]
->
-> [quote removed]
-> [quote removed]
-> [quote removed]
-> [quote removed]
->
-> [quote removed]
-> [quote removed]
-> [quote removed]
-> [quote removed]
-> [quote removed]
-> [quote removed]
->
-> [quote removed]
-> [quote removed]
-> [quote removed]
->
-> [quote removed]
-> [quote removed]
-> [quote removed]
-> [quote removed]
-> [quote removed]
-> [quote removed]
-> [quote removed]
->
-> [quote removed]
-> [quote removed]
-> [quote removed]
-> [quote removed]
-> [quote removed]
-> [quote removed]
-> [quote removed]
-> [quote removed]
-> [quote removed]
-> [quote removed]
->
-> [quote removed]
-> [quote removed]
-> [quote removed]
-> [quote removed]
-> [quote removed]
->   [quote removed]
->   [quote removed]
->   [quote removed]
->   [quote removed]
-> [quote removed]
->   [quote removed]
->   [quote removed]
->
-> [quote removed]
-> [quote removed]
-> [quote removed]
->
-> [quote removed]
->   [quote removed]
->   [quote removed]
->   [quote removed]
-> [quote removed]
->   [quote removed]
->   [quote removed]
->   [quote removed]
->
-> [quote removed]
-> [quote removed]
-> [quote removed]
-> [quote removed]
-> [quote removed]
->
-> [quote removed]
-> [quote removed]
->
-> [quote removed]
-> [quote removed]
->
-> [quote removed]
-> [quote removed]
-> [quote removed]
-> [quote removed]
-> [quote removed]
->
-> [quote removed]
-> [quote removed]
-> [quote removed]
-> [quote removed]
-> [quote removed]
-> [quote removed]
-> [quote removed]
->
-> [quote removed]
->
-> [quote removed]
-> [quote removed]
-> [quote removed]
-> [quote removed]
-> [quote removed]
-> [quote removed]
-> [quote removed]
-> [quote removed]
-> [quote removed]
->
-> [quote removed]
-> [quote removed]
-> [quote removed]
->   [quote removed]
-> [quote removed]
->
-> [quote removed]
-> [quote removed]
-> [quote removed]
-> [quote removed]
->
-> [quote removed]
-> [quote removed]
-> [quote removed]
->
-> [quote removed]
-> [quote removed]
-> [quote removed]
-> [quote removed]
-> [quote removed]
-> [quote removed]
-> [quote removed]
-> [quote removed]
-> [quote removed]
-> [quote removed]
-> [quote removed]
-> [quote removed]
-> [quote removed]
-> [quote removed]
-> [quote removed]
->
-> [quote removed]
-> [quote removed]
-> [quote removed]
-> [quote removed]
->
-> [quote removed]
-> [quote removed]
->
-> [quote removed]
-> [quote removed]
-> [quote removed]
-> [quote removed]
-> [quote removed]
->
-> [quote removed]
-> [quote removed]
-> [quote removed]
-> [quote removed]
->
-> [quote removed]
-> [quote removed]
-> [quote removed]
->
-> [quote removed]
-> [quote removed]
-> [quote removed]
-> [quote removed]
->
-> [quote removed]
-> [quote removed]
-> [quote removed]
-> [quote removed]
-> [quote removed]
-> [quote removed]
-> [quote removed]
->
-> [quote removed]
-> [quote removed]
->
-> [quote removed]
-> [quote removed]
-> [quote removed]
-> [quote removed]
->
-> [quote removed]
-> [quote removed]
-> [quote removed]
->
-> [quote removed]
-> [quote removed]
-> [quote removed]
->
-> [quote removed]
->
-> [quote removed]
-> [quote removed]
-> [quote removed]
-> [quote removed]
-> [quote removed]
-> [quote removed]
-> [quote removed]
->
-> [quote removed]
-> [quote removed]
-> [quote removed]
-> [quote removed]
-> [quote removed]
-> [quote removed]
-> [quote removed]
-> [quote removed]
-> [quote removed]
-> [quote removed]
->
-> [quote removed]
-> [quote removed]
->
-> [quote removed]
-> [quote removed]
-> [quote removed]
-> [quote removed]
-> [quote removed]
->
-> [quote removed]
-> [quote removed]
-> [quote removed]
-> [quote removed]
->
-> [quote removed]
-> [quote removed]
-> [quote removed]
-> [quote removed]
-> [quote removed]
-> [quote removed]
->
-> [quote removed]
-> [quote removed]
-> [quote removed]
-> [quote removed]
-> [quote removed]
-> [quote removed]
->
-> [quote removed]
->
-> [quote removed]
->    [quote removed]
->    [quote removed]
->    [quote removed]
->    [quote removed]
->    [quote removed]
->    [quote removed]
->    [quote removed]
->    [quote removed]
->
-> [quote removed]
->    [quote removed]
->    [quote removed]
->    [quote removed]
->    [quote removed]
->    [quote removed]
->    [quote removed]
->    [quote removed]
->    [quote removed]
->    [quote removed]
->    [quote removed]
->    [quote removed]
->    [quote removed]
->    [quote removed]
->
-> [quote removed]
-> [quote removed]
-> [quote removed]
-> [quote removed]
-> [quote removed]
->
-> [quote removed]
-> [quote removed]
-> [quote removed]
-> [quote removed]
->
-> [quote removed]
-> [quote removed]
-> [quote removed]
-> [quote removed]
-> [quote removed]
-> [quote removed]
->
-> [quote removed]
-> [quote removed]
-> [quote removed]
-> [quote removed]
-> [quote removed]
-> [quote removed]
-> [quote removed]
-> [quote removed]
->
-> [quote removed]
-> [quote removed]
-> [quote removed]
-> [quote removed]
-> [quote removed]
->
-> [quote removed]
-> [quote removed]
-> [quote removed]
-> [quote removed]
-> [quote removed]
-> [quote removed]
->
-> [quote removed]
-> [quote removed]
-> [quote removed]
-> [quote removed]
-> [quote removed]
-> [quote removed]
-> [quote removed]
-> [quote removed]
-> [quote removed]
-> [quote removed]
-> [quote removed]
->
-> [quote removed]
-> [quote removed]
-> [quote removed]
-> [quote removed]
-> [quote removed]
-> [quote removed]
-> [quote removed]
-> [quote removed]
-> [quote removed]
-> [quote removed]
-> [quote removed]
-> [quote removed]
->
-> [quote removed]
-> [quote removed]
-> [quote removed]
-> [quote removed]
-> [quote removed]
-> [quote removed]
-> [quote removed]
->
-> [quote removed]
-> [quote removed]
-> [quote removed]
-> [quote removed]
-> [quote removed]
->
-> [quote removed]
-> [quote removed]
-> [quote removed]
-> [quote removed]
-> [quote removed]
-> [quote removed]
-> [quote removed]
->
-> [quote removed]
-> [quote removed]
-> [quote removed]
-> [quote removed]
-> [quote removed]
->
-> [quote removed]
-> [quote removed]
+> **N3 UNBLOCKED / SIZED (2026-08-05, measured — claim C050).** The "symbol collision" that made one
+> binary look impossible is now a number instead of an assertion. `nm` over the built object trees:
+> soh defines **27,275** globals outside libultraship/shared deps, mm defines **26,372**, and
+> **6,616 collide** — **3,809 of them unmangled C**, i.e. the decomp game code itself (`Actor_Draw`,
+> `Play_Init`, `aADPCMdecImpl`, …). Renaming that many is not viable and would wreck each tree's
+> correspondence to its upstream decomp.
+>
+> **The fix is a linking model, not a rename:** build each game core as a **shared object** and
+> `dlopen` it with **`RTLD_LOCAL`**. Under RTLD_LOCAL two `.so`s may each define `Play_Init` with no
+> conflict, because neither is exported into the global namespace. The launcher process itself holds
+> no game symbols and activates one core at a time — which is exactly the "per-game modules" this
+> milestone already called for, now with the reason quantified.
+>
+> Known risk to check first (C050's falsifier): any DATA that must genuinely be SHARED across the
+> dlopen boundary — a single libultraship-owned global written by both cores — is not solved by
+> RTLD_LOCAL and needs an explicit owner.
+>
+> **MEASURED, then FIXED (2026-08-05).** Both cores reference 444 libultraship FUNCTIONS (harmless — duplicate code behaves identically)
+> and only **2 DATA** objects, `GImGui` and `Fast::g_exec_stack`. That 2 is a floor, not the answer:
+> `nm` finds **59 function-local statics** in `libultraship.a`, and accessor-hidden singletons
+> (`Context::GetInstance()` over a file-static) are how this codebase actually writes its state, so a
+> direct-data probe cannot see them by construction.
+>
+> Their count does not matter, because it does not change the fix: **libultraship is now ONE SHARED
+> object** (`libultraship.so`) that both games link against, which makes every copy question moot at
+> once — hidden or not. So RTLD_LOCAL privatises the colliding *game* symbols and a shared
+> libultraship unifies the *engine* state; **neither works without the other**, and C050 as written
+> only had half of it.
+>
+> Landed and verified: `CMAKE_POSITION_INDEPENDENT_CODE ON` at the root (the two link failures were
+> both build config — StormLib not `-fPIC`, libzip linked `PRIVATE`, which a static lib forgives and
+> a shared one does not). `ldd` on `soh.elf` and `mm.elf` resolves `libultraship.so` to the SAME
+> path; `soh.elf` 96M→36M and `mm.elf` 100M→43M. Both games run: OoT reaches gameplay with Link
+> animating, MM reaches Clock Town loading MM3D models.
+>
+> **DONE (2026-08-05 — claim C056). One process now loads both cores, and both games run from it.**
+> Each game builds as a shared object exporting one symbol (`Zelda3D_CoreEntry`, `ship/zelda3d_core.h`),
+> and `Shipwright/zelda3d_app` is a launcher binary holding no game code that dlopens one with
+> `RTLD_NOW | RTLD_LOCAL`. `zelda3d --probe-cores` loads BOTH into a single process and reports
+> `loaded 2/2`, with `Play_Init`, `Actor_Draw` and `Actor_Kill` resolving to different addresses per
+> core — the 6,616-symbol collision measured above, dissolved rather than renamed. The feared
+> static-initialisation order across the dlopen boundary did not bite.
+>
+> Verified on the full path, not just the load: `zelda3d oot` reaches Kokiri Forest with OoT3D models
+> and the complete HUD (`scratch/screenshots/launcher_oot.png`), `zelda3d mm` reaches Clock Town
+> loading MM3D models (`scratch/screenshots/launcher_mm.png`).
+>
+> **One real defect this exposed, and its fix.** libultraship derived its app-bundle path — fonts,
+> RmlUi assets, the extractor's `assets/` — from `/proc/self/exe`, which is correct only while the
+> game IS the executable. Under the launcher it resolved to the launcher's own directory and OoT
+> aborted at startup with `assetsExist=false`. `Context::SetAppBundlePath` now lets the launcher
+> supply it from `dladdr()` on the loaded core, so the path describes where the game code actually
+> came from; unset keeps the old behaviour, which is right for `soh.elf`/`mm.elf` run directly.
+> (Archives were unaffected — they resolve from the CWD, which the launcher sets to the core's dir.)
+>
+> **STILL TO DO** *(as of 2026-08-05 — DONE 2026-08-07, see "N3 in-process game switch" below;
+> `soh.elf`/`mm.elf` no longer exist, and the answer was to never tear the engine down rather than
+> to make teardown work)*: switching games WITHOUT restarting the process. The launcher picks a core
+> before any engine exists, which is why it needs no teardown; the in-game chooser
+> (`soh/src/zelda3d/launcher/`) still `exec`s `mm.elf`, because by then a live `Ship::Context`,
+> window and renderer would have to be torn down and rebuilt. That Context handover is the remaining
+> half of this milestone, and it is what would let the RmlUi chooser move into the launcher process.
+>
+> **Scouted 2026-08-05 — don't re-derive.** Two findings that change the shape of that work:
+>
+> 1. **A core returning from `run()` is an EXISTING path, not something to build.** `Main()`
+>    (`soh/src/code/main.c`) is `Main_Init` → `Graph_ThreadEntry` → `Main_Shutdown`, and
+>    `Graph_ThreadEntry` returns on window close; `Main_Shutdown` already stops the audio thread
+>    FIRST specifically so it cannot touch `Context::GetRawInstance()` during teardown, then
+>    `Zelda3D_CoreRun` calls `DeinitOTR()` + `Heaps_Free()`. So the clean-shutdown sequence is
+>    written and exercised every time a window is closed.
+> 2. **There is no headless way to trigger it** — no `ZELDA3D_EXIT_AFTER`, no REPL quit (grepped).
+>    That matters because it is the SAME missing piece as game-switching: "ask the running game to
+>    end its frame loop and return" is exactly what a chooser needs. Building it is the mechanism,
+>    not a test scaffold, so it should be built as one (a request the graph loop observes, not an
+>    `exit()` — `Zelda3D_LauncherExit` currently calls `exit(0)`, which under the launcher would kill
+>    the process it is supposed to hand back to).
+>
+> **MEASURED 2026-08-05, and it reframes the whole remaining milestone (claim C057).** `RequestExit`
+> was built, and the answer to "does a core hand control back" is **no, and not by accident**.
+>
+> With a launcher line placed where only a returning `run()` could reach it, `zelda3d oot` +
+> REPL `quit` exits the process **without ever printing it**. The process exit code is 0 either way,
+> so the exit code cannot tell an unwind from an internal `exit()` — only that line can, and it is
+> what caught this.
+>
+> The cause is a deliberate, well-argued decision in `DeinitOTR` (`soh/OTRGlobals.cpp`): it ends in
+> `_exit(0)` and explicitly does NOT run the GUI/renderer/window destructors, because that teardown
+> crashes inside code we don't own — RADV/Wayland `wsi_wl_swapchain_destroy` double-free,
+> lavapipe/X11 `xcb_present` buffer overflow, RmlUi's static `StyleSheetFactory` double-free. Its
+> reasoning ends "object-graph teardown only matters for swapchain RECREATE (resize), never for
+> shutdown" — **true when the process always dies, and made false by in-process game switching.**
+>
+> So the remaining work is NOT "wire up a switch". libultraship has never been torn down, by design;
+> asking a second core to initialise after a first would require exactly the teardown that was
+> removed for crashing. That is why C056's falsifier could not be settled by trying harder.
+>
+> **FALSIFIER RUN 2026-08-05, and it did NOT fire — the teardown still crashes.** `RequestExitWithFullTeardown`
+> + REPL `quitteardown` make `DeinitOTR` call `Context::DestroyInstance()` instead of `_exit(0)`.
+> gdb: `main → Zelda3D_CoreRun → DeinitOTR → DestroyInstance → ~Context → ~Fast3dWindow →
+> ~GfxRenderingAPISdl3Gpu → SDL3 VULKAN_DestroyDevice → SIGSEGV` (frame #0 at `??`, a freed pointer).
+> SDL3 GPU's Vulkan backend reproduces the same fault class as the old Vulkan path, so the `_exit(0)`
+> is justified by CURRENT measurement, not by an inherited belief. **Do not re-litigate this without
+> new drivers or a new backend.**
+>
+> **A real ownership bug was found on the way, and it is why the first run read as a success.**
+> `soh/OTRGlobals.cpp` held the window in a process-lifetime global `shared_ptr<Fast3dWindow>`
+> (`sohFast3dWindow`), so `~Context` dropped only the ENGINE's reference and the window outlived it.
+> The run printed `Context destroyed WITHOUT crashing` AND `core returned 0` AND still exited 139,
+> because the CORE's static destructor destroyed the GPU device at `exit()` (frame
+> `shared_ptr<Fast3dWindow>::~shared_ptr` from `libsoh_core.so`, under `__run_exit_handlers`). Now a
+> non-owning raw observer with the Context as sole owner, which relocates the crash into
+> `DestroyInstance` where it belongs. **That fix is right on its own terms and does NOT fix the
+> crash.** The rule it establishes is the important part: **a game core may USE engine objects and
+> must never OWN them** — under the launcher the engine outlives every core by design.
+>
+> **AUDITED 2026-08-05 — the ownership bug was a CLASS, and MM had it too.** Scanned the game cores
+> (4,334 files, 1,081 smart-pointer lines) for file-scope OWNING references to engine objects: 61
+> found. Blind spots, stated because a clean-looking sweep should carry them: function-local statics,
+> owning members of file-scope objects, and containers of engine pointers are all invisible to it.
+> - `2ship/2s2h/BenPort.cpp` held `shared_ptr<Fast3dWindow> benFast3dWindow` — MM's exact twin of
+>   OoT's bug. Fixed the same way. MM had already FELT it and patched the symptom: it explicitly
+>   nulls the pointer at shutdown, with a comment blaming "shared ptrs to LUS objects which output
+>   to SPDLOG which is destroyed before these shared ptrs" — the same static-destruction-order
+>   problem. Not co-owning is the fix; the manual null was the workaround.
+> - The other 59 are `Ship::GuiWindow` subclasses in `SohGui`/`BenGui`. Same class (a core owning an
+>   engine object) at lower severity — GUI windows, not the render window and GPU device. Recorded
+>   as a pattern to fix when that area is touched, not churned now.
+>
+> **MEASURED on MM too (2026-08-05), and it SPLITS the question — this is the most useful result.**
+> Added `WindowRequestExit`/`WindowRequestExitWithFullTeardown` (C bridges beside `WindowIsRunning`,
+> since both graph loops are C) and `quit`/`quitteardown` to MM's FIFO REPL. Then let MM exit:
+>
+> - **MM's core HANDS CONTROL BACK.** `ZELDA3D LAUNCHER: mm core returned 0 -- control is back in
+>   the launcher`. MM has no `_exit(0)` in its shutdown, so `run()` simply returns. **The handoff
+>   mechanism is therefore SOUND and is not what blocks in-process switching** — only the engine
+>   teardown is. OoT alone could never have shown this, because its `_exit(0)` hid it.
+> - **The process still dies:** `MM_EXIT=134` (SIGABRT), *after* the launcher regained control.
+>   gdb: `~unique_ptr<Ship::Context>` (the STATIC `mContext`, at process exit) → `~Context` →
+>   `~Fast3dWindow` → `Gui::ShutDownImGui` → `~SohRmlUi` → `Rml::Shutdown` →
+>   `StyleSheetFactory::~StyleSheetFactory` → heap double-free abort.
+>
+> That is the **RmlUi StyleSheetFactory double-free**, the THIRD crash named in `DeinitOTR`'s own
+> comment. So **two of its three cited crashes are confirmed live on current code**: the SDL3 GPU
+> `VULKAN_DestroyDevice` SIGSEGV (OoT) and this RmlUi abort (MM). Both are inside `~Fast3dWindow`,
+> at different sub-steps — MM aborts in the ImGui/RmlUi shutdown *before* reaching the GPU device
+> destroy that kills OoT.
+>
+> **Side effect worth knowing: MM's ordinary quit has ALWAYS aborted at process exit.** It went
+> unseen only because every prior MM run was killed with `-9` instead of allowed to exit.
+>
+> Both faults live exclusively in `~Context`, which is what makes the design below the answer rather
+> than a preference: an engine that is never torn down encounters neither.
+>
+> **A SECOND CORE NOW ACTUALLY RUNS (2026-08-05) — and where it dies names the real boundary.**
+> `zelda3d --run-sequence mm,oot` runs cores back to back in one process (order matters: OoT's
+> `_exit(0)` means it can only go last). Output: `mm RETURNED 0 -- the process survived this core`,
+> then `oot starting (core 2 of 2)`. So a second core loads AND begins initialising after a first
+> has run — the thing C056 recorded as never attempted.
+>
+> It then SIGSEGVs, and the location is the payoff. OoT got through `InitOTR`/`new OTRGlobals()`,
+> 31 forced enhancements, `SetupMenu`, `LoadFont` PressStart2P + Fipps, `CreateFontWithSize`
+> Inconsolata ×4 and Montserrat ×3 — then died in `OTRGlobals::CreateFontWithSize`. That is ImGui
+> font-atlas work, and **`GImGui` is one of exactly TWO shared DATA globals C054 measured across the
+> cores.** MM's shutdown (`BenGui::Destroy` + Context teardown) had already destroyed the ImGui
+> context, so the second core dereferenced dead engine state. C054's prediction and this failure are
+> the same fact seen from two directions.
+>
+> **So the blocker is not loading, not symbol privacy, and not the handoff — all three work.**
+>
+> **REFINED by reading the code the crash pointed at, and it is sharper than "a core tears down state
+> its successor needs".** `Context::CreateUninitializedInstance` (Context.cpp) guards on
+> `if (mContext == nullptr)` and otherwise logs *"Trying to create an uninitialized context when it
+> already exists. Returning existing."* — a definite code fact, not an inference. Both games call it
+> from their `InitOTR`. So the second core does not get a Context of its own: **it silently inherits
+> the first core's**, complete with that game's ResourceManager, archive set, config file and app
+> name, and then initialises on top of GUI state the first core had already partly released
+> (`BenGui::Destroy` → `RemoveAllGuiWindows`). It does not fail loudly; it "succeeds" with the wrong
+> engine state and dies later, in `CreateFontWithSize`.
+>
+> That reframes the split. It is NOT "launcher owns Context, cores don't" — it is that **`Ship::Context`
+> conflates two different lifetimes**:
+> - **engine-lifetime, and SHOULD be shared** — window, renderer, ImGui, control deck. Reusing these
+>   across games is exactly what one `libultraship.so` is for.
+> - **per-game, and must NOT be** — ResourceManager/archives, config file path, app name.
+>
+> Splitting those two inside Context is the actual remaining work. The silent "returning existing" is
+> already gone — it is an ERROR naming both games as of `49867cec`, verified to fire on
+> `--run-sequence mm,oot` and to stay silent on a normal boot. (Not yet measured: exactly which half
+> crashes first once the split is made.)
+>
+> **Every `Ship::Context` member, classified (from Context.h) — the refactor's work list.** The three
+> groups are deliberate: the third is where the design decisions actually are, and calling those
+> members "engine" or "per-game" without deciding is how a refactor quietly breaks input or audio.
+>
+> | Member | Lifetime | Why |
+> |---|---|---|
+> | `mLogger`, `mLogThreadPool` | **engine** | process-level; already outlives everything |
+> | `mWindow` | **engine** | the render window + GPU device — destroying it is what crashes (C057) |
+> | `mCrashHandler` | **engine** | process-level signal handlers |
+> | `mFileDropMgr`, `mEventSystem` | **engine** | OS/window plumbing, no game content |
+> | `mResourceManager` | **per-game** | the archive set. The definitive one: OoT reading MM's `.o2r` is the bug |
+> | `mConfig`, `mConfigFilePath` | **per-game** | `shipofharkinian.json` vs `2ship2harkinian.json` |
+> | `mMainPath`, `mPatchesPath` | **per-game** | archive + mods paths |
+> | `mName`, `mShortName` | **per-game** | "Ship of Harkinian" vs "2 Ship 2 Harkinian" — what the new error compares |
+> | `mConsoleVariables` | **per-game (probable)** | CVars persist into the per-game config, so they travel with it — but confirm nothing engine-side reads a CVar it needs across a switch |
+> | `mControlDeck` | **SPLIT — decide** | device enumeration is engine (physical pads don't change per game); button mappings come from per-game config. Cannot be wholly either |
+> | `mAudio` | **SPLIT — decide** | the audio device/backend is engine; the sequence player and its state are per-game |
+> | `mConsole` | **SPLIT — decide** | the console object is engine; registered commands are per-game and must be cleared on switch |
+> | `mScriptLoader`, `mKeystore` | **engine (probable)** | scripting/signing infrastructure, not game content — unverified, `ENABLE_SCRIPTING` is off in this build |
+>
+> Suggested shape, given the above: keep `Ship::Context` as the ENGINE object created once by the
+> launcher, and move the per-game rows into a `GameSession` a core creates and destroys. The three
+> SPLIT rows each need their engine half left in Context and their per-game half moved — those are
+> the only ones requiring real design work; the rest are mechanical.
+>
+> **THE MECHANISM, found while resolving the `mControlDeck` row (2026-08-05) — this is the sharpest
+> statement of the blocker.** All **13** `Context::Init*` methods carry the identical guard:
+>
+> ```cpp
+> bool Context::InitResourceManager(...) { if (GetResourceManager() != nullptr) return true; ... }
+> bool Context::InitControlDeck(std::shared_ptr<ControlDeck> cd) { if (GetControlDeck() != nullptr) return true; ... }
+> // ...and 11 more, identically
+> ```
+>
+> For ONE game that is harmless idempotence. For a second core it is silent wrong state, and note it
+> returns **`true`** — so `Context::Init`'s aggregate `&&` chain reports complete success while
+> **none of the second game's own subsystems were installed**. The second core is told everything
+> initialised, and keeps the first game's archives, config, audio, console, window and input.
+>
+> `mControlDeck` makes it concrete: each game constructs its OWN `LUS::ControlDeck` with a
+> game-specific `CONTROLLERBUTTONS_T` list (`OTRGlobals.cpp:315`, `BenPort.cpp:160`), and the guard
+> throws the second one away — so after a switch, one game runs on the other's button set.
+>
+> **Consequence for the refactor:** splitting the state is necessary but NOT sufficient. Each `Init*`
+> must additionally distinguish "already initialised for THIS session" (fine, return true) from
+> "initialised for a DIFFERENT game" (must not silently succeed). Fixing ownership while leaving 13
+> guards that quietly report success would just move where the wrong state comes from.
+>
+> **CORRECTION (same session): "all 13 guards are the problem" was too broad.** Making them all warn
+> put 2 warnings into a NORMAL single-game boot — `InitConfiguration` and `InitConsoleVariables` are
+> legitimately called twice during one game's startup. The guards serve two purposes at once, real
+> idempotence and the cross-game hazard, and only the second is a defect. The discriminator is not
+> "was a subsystem skipped" but "is a DIFFERENT game attached", which
+> `CreateUninitializedInstance` already knows by app name; it now raises a flag and only then do the
+> guards report. Verified silent on a normal boot (0) and firing on a sequence.
+>
+> **The measured inventory** — `--run-sequence mm,oot`, what OoT inherited from MM before it crashed
+> (the crash truncates the list; these are not necessarily all 13):
+>
+> | Inherited | Classified | Correct to share? |
+> |---|---|---|
+> | `InitWindow`, `InitConsole` | engine | **yes** — that is the intended design |
+> | `InitResourceManager`, `InitConfiguration`, `InitConsoleVariables`, `InitControlDeck` | per-game | **no** — these are the bug |
+>
+> Four of the six are exactly the per-game rows classified above, so the table is confirmed by
+> observation and not just by reading. This is the concrete acceptance test for the `GameSession`
+> split: after it, the engine rows should still be inherited and the per-game rows must not appear.
+>
+> This also resolves the `mControlDeck` SPLIT row: the ControlDeck OBJECT is per-game (its button set
+> is), so it belongs in `GameSession`; the physical-device layer beneath it is what must stay engine-
+> shared, or every switch re-enumerates and re-opens the pads.
+>
+> Which is the boundary below, arrived at by measurement rather than by preference:
+>
+> **The design this points at — now the surviving option rather than one of two:**
+> The window, GPU device and renderer are game-AGNOSTIC and already shared — that is the whole point
+> of one `libultraship.so`. What is per-game is the ResourceManager's archive set and the game heaps.
+> So the split to aim for is: the LAUNCHER owns window/renderer for the process lifetime, and a core
+> owns only its archives and heaps. Today `InitOTR` inside each core owns both, which is what forces
+> the choice between a crashing teardown and `_exit`. Untested, and it needs the per-game/per-engine
+> boundary drawn precisely before anyone writes code against it.
+>
+> **THE SPLIT IS LANDED AND THE ACCEPTANCE TEST PASSES (2026-08-05).** `Ship::GameSession`
+> (`libultraship/include/ship/GameSession.h`) now owns the four per-game rows — Config +
+> config path, ConsoleVariables, ResourceManager + archive/mods paths, ControlDeck — plus the app
+> name it is all keyed by. `Context` holds exactly one and every accessor forwards to it, so **no call
+> site changed**: `GetResourceManager()` still answers "the running game's", it just now has a defined
+> answer to *which* game. `Context::BeginGameSession` ends the previous one and installs a fresh one,
+> and `CreateUninitializedInstance` calls it on an app-name mismatch instead of handing over the wrong
+> game's Context. The engine half — window, GPU device, renderer, crash handler, logger — is untouched
+> and deliberately reused, because destroying the window is the teardown that crashes in driver code
+> (C057).
+>
+> The acceptance test this section asked for, run and passed. `--run-sequence mm,oot`:
+>
+> | | Before the split | After |
+> |---|---|---|
+> | `InitConfiguration`, `InitConsoleVariables`, `InitResourceManager`, `InitControlDeck` | INHERITED from MM | **all four installed FRESH for OoT** |
+> | `InitWindow`, `InitConsole` | inherited | still shared — the intended design |
+> | OoT's boot | died in `CreateFontWithSize` | **runs to `OTRGlobals constructor complete`** |
+>
+> Regression gates, both run: solo `zelda3d oot` exits **0** with **zero** cross-game diagnostics (the
+> new messages are silent unless a different game attaches); solo `zelda3d mm` still aborts at process
+> exit in `Rml::StyleSheetFactory::~StyleSheetFactory`, which is the pre-existing behaviour recorded
+> above, on the identical backtrace.
+>
+> **The instrument was built with its negative first.** The guards previously could only report a
+> SKIP, so a run where the split worked perfectly and a run where those Inits were never reached would
+> print the same nothing. There is now a positive counterpart (`installed a FRESH X for this game`)
+> and the skip message is split by lifetime — an ENGINE skip is logged as the design working, a
+> PER-GAME skip as an error, because after the split the latter must not happen. The verdict block in
+> **TOOLING: `--run-sequence`.** The sequence run had been hand-assembled twice, and both
+> times the hard part was not the launch. A core only returns when its frame loop ends, and the only
+> headless way to end it is the per-game REPL's `quit` — so a run without both FIFOs wired looks like
+> a hang and gets killed. (It also starts its own Xvfb unconditionally: the first attempt this session
+> reused `pgrep -x Xvfb`, found another agent's server on a different display, and the missing X server
+> surfaced as `SDL window is null at Init()` — a renderer error for an environment fault.)
+>
+> **TWO NEW BOUNDARIES the split exposed, both measured, neither yet fixed.**
+>
+> 1. **Engine subsystems register themselves into PER-GAME state — FIXED.** `Gui::Init` registers the
+>    `GuiTexture` and `Font` resource factories into the ResourceLoader, which belongs to the
+>    ResourceManager, which is per-game. The Gui runs `Init` once, for the first game. So OoT's every
+>    `fonts/*.ttf` load reported *"failed to find an import factory for resource of type FONT"* and it
+>    then dereferenced the null font. Extracted as `Gui::RegisterResourceFactories()`, called by
+>    `Gui::Init` for the first game and by `Context::InitResourceManager` for every game after — the
+>    registrations now follow the session rather than the window. The generalisation is the part worth
+>    keeping: **anything engine-lifetime that caches a handle into per-game state must re-install on a
+>    session change**, and a factory table is unlikely to be the only one.
+>
+> 2. **NEXT: a second core CONSTRUCTS an engine object the Context then refuses, and destroying it
+>    damages the shared engine.** With the fonts fixed, OoT reaches the end of its `OTRGlobals`
+>    constructor and dies there:
+>    `~shared_ptr<Fast3dWindow>` → `~Fast3dWindow` → `Fast::Interpreter::Destroy` → SIGSEGV.
+>    `InitOTR` builds its own `Fast::Fast3dWindow` and passes it to `InitWindow`, which SKIPS (window
+>    is engine, correctly shared) — so the Context never takes ownership, the local `shared_ptr` is the
+>    sole owner, and it destroys the window at end of scope. `~Fast3dWindow` tears down the Fast3d
+>    **Interpreter**, which is process-global shared engine state.
+>    The fix is not to make that destructor defensive; it is that **a core must not construct engine
+>    objects that already exist**. It needs care rather than a one-liner, because `Window` is itself a
+>    SPLIT object on the same axis as Context was: the SDL window, GPU device and Fast3d interpreter are
+>    engine, while the `GuiWindow` list it carries is per-game (OoT's `SohInputEditorWindow` vs MM's
+>    BenGui set — the 59 owning-GuiWindow references the audit above found). So the second core must
+>    adopt the existing window AND install its own GUI windows into it.
+>
+> **THE ONE SYMBOL CLASS `RTLD_LOCAL` CANNOT PRIVATISE — measured, and it was silently corrupting
+> both games (2026-08-06).** With the window fixed, OoT got as far as `SohGui::SohMenu::AddMenuElements`
+> and jumped into `BenGui::RegisterResolutionWidgets` **in `libmm_core.so`**. Not a symbolisation
+> artifact: the whole design rests on RTLD_LOCAL keeping a core's symbols private, and there is exactly
+> one binding it does not apply to.
+>
+> **STB_GNU_UNIQUE.** Its defining property is that the dynamic linker binds it to a SINGLE instance
+> process-wide *regardless of scope*, and GCC gives that binding to function-local statics inside
+> inline functions — which is exactly how both games write their header-defined registries. `nm -D`
+> shows it as symbol type `u`.
+>
+> The numbers, from the built cores rather than from reading: **soh_core 1,575** unique symbols,
+> **mm_core 925**, **322 shared — 303 of them core-owned**. `MenuInit::GetInitFuncs` (a `static
+> std::vector<std::function<void()>>` of menu init callbacks, global namespace, identical name in both
+> games) is the one that crashed. The larger find is `GameInteractor::HooksToUnregister<Hook>::hooks`
+> and friends: **the entire hook registry was one shared object across both games**, which had been
+> true since the day two cores first coexisted and had never been visible.
+>
+> **Fix: build both cores `-fno-gnu-unique`** (`Shipwright/soh/CMakeLists.txt`, `2ship/CMakeLists.txt`).
+> Both or neither — a unique symbol binds to whichever core loaded first, so fixing one side only moves
+> which game wins. This is a LINKAGE-MODEL flag, not a warning suppression: it hides no diagnostic and
+> relaxes no conformance rule, it makes the compiler emit the binding this design requires. Namespacing
+> the two registries would have fixed today's two; this fixes the class, including the next registry
+> someone adds. Result: **0 unique symbols in either core, 0 shared.** Residual worth knowing — the 322
+> also included std/nlohmann statics that were harmlessly shared (read-only tables, RTTI tags) and are
+> now per-core.
+>
+> **`nm` over both core binaries is the durable check**, and it was validated against BOTH
+> classes rather than reasoned about: run on the pre-fix binaries it reported 303 core-owned collisions
+> and exited 1; on the post-fix binaries, 0 and exit 0. A build-system flag is exactly what a refactor
+> drops without noticing. It errors out rather than reporting "no collisions" when a core binary is
+> missing.
+>
+> **THE SEQUENCE NOW PASSES END TO END (2026-08-06): `--run-sequence mm,oot` runs BOTH GAMES IN ONE
+> PROCESS.** MM boots Clock Town and returns control to the launcher; OoT then attaches, installs all
+> four of its own per-game subsystems, reaches its frame loop and loads its 3DS title scene
+> (`loaded scene-room model 1000 (/scene/spot99_0_info.zsi): 29 groups, 30 textures`, 88 live engine
+> lines after the attach), then leaves through its own intentional `_exit(0)` — which is the expected
+> end state under C057, not a full unwind. Verdict: 4/4 fresh, 0 inherited, no crash.
+>
+> **AND MY DIAGNOSIS OF THE LAST CRASH WAS WRONG — the measurement says so.** I recorded it as "a
+> departing core shuts down ENGINE state", reasoning from the `UploadTexture` → SDL3 → lavapipe stack
+> that MM's shutdown had torn down the GPU backend. **It had not. Nothing in the renderer teardown path
+> runs at all.** Twelve teardown entry points were watched under gdb across the whole two-core run —
+> `SDL_Quit`, `SDL_QuitSubSystem`, `SDL_DestroyGPUDevice`, `SDL_ReleaseWindowFromGPUDevice`,
+> `SDL_DestroyWindow`, `SDL_DestroyRenderer`, `SDL_GL_DestroyContext`, `GfxWindowBackendSDL3::Destroy`,
+> `Fast::Interpreter::Destroy`, `~Fast3dWindow`, `~GfxRenderingAPISdl3Gpu`, `~Window` — all twelve
+> resolved to real addresses (proven by dumping `info breakpoints` AFTER the run, so "0 hits" cannot
+> mean "never armed") and **all twelve fired zero times**. The GPU device is the same pointer on the
+> same thread for both games: `SDL_CreateGPUDevice` hit once, `SDL_ClaimWindowForGPUDevice` once, and a
+> change-detector over 821 `SDL_AcquireGPUCommandBuffer` calls fired exactly once, at the first.
+>
+> **The real cause was heap corruption, and it is a regression from `bad027cd`.** `Gui::AddGuiWindow`
+> used to call `guiWindow->Init()`; that commit ("remove Dear ImGui library; replace with no-op header
+> shim") deleted the call, because `InitElement`/`DrawElement` are ImGui scaffolding. But
+> `GuiElement::Init()` is the ONLY caller of `InitElement()`, and two windows —
+> `2ship/2s2h/DeveloperTools/MessageViewer.h` and `Shipwright/soh/soh/Enhancements/debugger/MessageViewer.h`
+> — declare `char*` members with **no initializer**, `calloc` them in `InitElement`, and `free` them in
+> their destructor. So the acquiring half stopped running and the releasing half did not: the destructor
+> (reached from `BenGui::Destroy` → `DeinitOTR`) handed glibc two live, foreign pointers. glibc accepted
+> them, and from then on the free lists described memory other subsystems still owned. SDL's
+> `VulkanCommandBuffer` structs — malloc'd during MM's run, still live because the device is never
+> destroyed — were later overwritten by OoT's allocations, and `VULKAN_AcquireCommandBuffer` reset a
+> garbage `VkCommandBuffer` (faulting arg `0xc1c10ad16cb81ead`: overwritten data, not a stale pointer).
+>
+> Proved three ways: `MALLOC_PERTURB_=165` makes glibc abort with `free(): invalid pointer` inside
+> `~MessageViewerWindow` **before OoT even starts**; a gdb breakpoint that zeroes just those two words
+> before the frees, with no rebuild and nothing else changed, makes the SIGSEGV vanish and OoT walk
+> through `RegisterImGuiItemIcons`; and in-class `= nullptr` initializers fix it permanently. Restoring
+> `Init()` was deliberately NOT the fix — it would revive 62 `InitElement` bodies that `bad027cd`
+> intentionally killed, to solve a two-line memory bug. A destructor that releases what no constructor
+> acquired is wrong C++ regardless, which is what `ConsoleWindow` (already `= nullptr`) gets right.
+>
+> **Second bug, found only because the first was fixed: `sExitRequested` was latched across cores.**
+> `Context::RequestExit` sets an engine-lifetime static that nothing cleared, so MM's `quit` was still
+> set when OoT's graph loop read it on frame 1 — OoT shut down before drawing anything, and the run
+> exited 0. That is the failure mode most easily mistaken for success. Cleared in `BeginGameSession`,
+> where a different game attaches.
+>
+> **A THIRD FINDING, NOT FIXED, AND IT IS BIGGER THAN THE CRASH.** A survey classified all **62**
+> `InitElement()` definitions in the repo: 2 were this memory hazard, 1 already safe, 27 are genuine
+> no-ops — and **32 are FUNCTIONAL GAPS** where non-ImGui work silently stopped happening when
+> `bad027cd` removed the `Init()` call. Several are severe: `SaveManager` sections for gameplay stats
+> and both trackers are never registered; cosmetics are never hydrated at boot; `BenMenu` has no other
+> call site, so the entire 2ship menu tree is never built; `disabledMap` stays empty in front of ~75
+> `.at()` calls that would throw. This is separate, larger work and is recorded here rather than fixed.
+>
+> **Still open on MM's own shutdown:** solo `zelda3d mm` still aborts at process exit with
+> `double free or corruption (!prev)` in `Rml::StyleSheetFactory::~StyleSheetFactory`. That is a
+> SECOND, unrelated heap defect on the `~Fast3dWindow` → `Gui::ShutDownImGui` → `Rml::Shutdown` path —
+> the full-teardown path the sequence never enters, which independently re-confirms `~Fast3dWindow`
+> does not run there. So "MM's shutdown is clean" is true only of the sequence path.
+>
+> Still unsplit and still inherited, named so a clean log is not read as a complete answer: **Audio**
+> and **Console** (device/object are engine, sequence player and registered commands are per-game).
 
 - **N3 — Unify the shell / launcher.** One app entry that runs OoT (existing soh3d) or MM sharing
   one libultraship + renderer. Resolve `Ship::Context` ownership + per-game ResourceManager
@@ -1027,7 +1023,7 @@ measured in the falsifier below, and it stays the launcher's to run once, at pro
 cores own archives and heaps" design the section below kept arriving at — reached by never tearing
 down, rather than by making teardown work.
 
-**Evidence.** `tools/zelda3d_sequence.sh oot,mm` — the direction that could not run before, since OoT
+**Evidence.** `--run-sequence oot,mm` — the direction that could not run before, since OoT
 always `_exit`ed — reports both cores returning 0, MM attaching with all five per-game subsystems
 FRESH, INHERITED `(none)`, UNFINISHED `(none reported)`, no crashes. And the real chooser path was
 driven end to end: `launcher pick mm` leaves the **pid unchanged**, `/proc/<pid>/exe` still the
@@ -1044,7 +1040,7 @@ RmlUi document into the launcher process is what closes that, and it is now the 
 ## N3 subsystem split — COMPLETE (2026-08-06)
 
 Every `Ship::Context` subsystem is now classified **Engine** or **PerGame**; the `SplitPending`
-category ("[quote removed]") has **no members left**, and the sequence gate's
+category ("part per-game, not divided yet") has **no members left**, and the sequence gate's
 UNFINISHED block reads `(none reported)`.
 
 The last two both turned out to be bugs rather than missing work:

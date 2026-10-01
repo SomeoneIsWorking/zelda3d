@@ -9,7 +9,7 @@
 // SHAPE — record here, draw natively later. The N64 HUD code KEEPS its layout: every Interface_*
 // function still computes its rect in the same 320x240-based, widescreen-extended virtual space
 // (`OTRGetDimensionFrom{Left,Right}Edge`), still honours the interfaceCtx fade alphas, the cosmetic
-// CVars and the visibility rules. Only the final "[quote removed]" step changes: instead of appending
+// CVars and the visibility rules. Only the final "emit a texrect" step changes: instead of appending
 // to the display list, the site calls Zelda3D_HudQuad*, which records the resolved quad. Gui::EndFrame
 // then calls Zelda3D_HudFrame(), which maps those rects to framebuffer pixels and draws them through
 // the SDL3-GPU HUD quad renderer (libultraship `Zelda3D_Hud_*`), as ordinary ops in the one unified
@@ -51,7 +51,7 @@ enum {
     ZELDA3D_HUD_ITEM_BUTTONS = 0,
     // The do-action prompt: the A-button disc and its label ("Open" / "Speak" / "Put Away"). One
     // group because they share the flip animation and the label draws over the disc. This is what
-    // the black-bar stack was (docs/issues/0004-*): unlike every other element these are not
+    // the black-bar stack was: unlike every other element these are not
     // texrects but flip-animated quads whose texcoords are baked for a 32-texel tile, and the HD
     // disc rescales those baked coords by discW/32 — a ratio the N64 tile cannot express, so the
     // row stride breaks into horizontal bands.
