@@ -6,6 +6,7 @@
 #include "fast/backends/gfx_sdl3gpu.h"
 #include "fast/backends/zelda3d_sdl3gpu.h"
 #include "fast/zelda3d_material_overrides.h"
+#include "fast/zelda3d_fragment_lighting.h"
 #include "fast/zelda3d_instrumentation.h"
 #include "fast/zelda3d_sg_ubo.h"
 #include "fast/unified_material.h"
@@ -178,7 +179,7 @@ extern "C" int gZelda3dHlGroup;
 // groups, allowing a selected FRAGDBG draw to remain visible without removing prior scene depth.
 // DEFINED HERE, not in the game layer. These controls are read and written by this file, which lives in
 // libultraship -- shared by BOTH soh and mm. They used to be defined in soh/src/zelda3d/core/zelda3d.c,
-// so linking the mm target failed with "[quote removed]": mm links the
+// so linking the mm target failed with "undefined reference to gZelda3dSgDrawList/Only": mm links the
 // same libultraship but has no soh globals to satisfy it. A diagnostic owned by the renderer belongs
 // to the renderer; the game layers now just extern-declare it for their REPLs.
 extern "C" int gZelda3dSgDrawOnly = -1;      // -1 = draw everything (default)
@@ -222,7 +223,7 @@ struct DrawGroup {
     // The CMB's own fragment-lighting flag (material +0x00, `CmbMaterial::fragment_lighting`; 205 of
     // 11172 OoT3D materials and 6428 of 6791 MM3D materials set it). Carried per draw because it is
     // the ONLY per-draw signal that a material is expected to consume PICA fixed-function fragment
-    // lighting, and the draw list is where "[quote removed]" belongs: the
+    // lighting, and the draw list is where "did a fragment-lit material actually draw" belongs: the
     // corpus says which materials are flagged, the draw list says which of them were reached.
     int fragment_lighting = 0;
     int dual_tex_mode = 0;
@@ -652,11 +653,11 @@ void Fast::Zelda3DRenderer::DrawModel(int modelId, const float* mp16, const floa
         // through ONE TEV stage. Zora's Domain's water/waterfall materials enable texture1 (and
         // sometimes texture2) and run TEV stage 1/2 with color_op = MultiplyThenAdd; those are
         // exactly the surfaces measuring 0.62-0.88 of the oracle, while every single-texture
-        // single-stage surface in the same frame is far closer. Fixing "[quote removed]"
-means emulating multi-texture + stages 1..5, NOT touching the lighting.
+        // single-stage surface in the same frame is far closer. Fixing "Zora's water is dark and
+        // desaturated" means emulating multi-texture + stages 1..5, NOT touching the lighting.
         //
-        // CLOSED 2026-07-22 (later): multi-stage TEV landed, and the follow-on "[quote removed]"
-that survived it WAS NOT A RENDERER DEFECT AT ALL. It was a
+        // CLOSED 2026-07-22 (later): multi-stage TEV landed, and the follow-on "Zora ground 0.79 /
+        // walls 0.86 scene-wide deficit" that survived it WAS NOT A RENDERER DEFECT AT ALL. It was a
         // HI-RES TEXTURE PACK ASYMMETRY in the measurement: the oracle frames were captured by a
         // harness predating 7a1dc7e0 (Azahar with no custom textures) while our side, launched from
         // the repo root where textures/ lives, rendered Henriko's 4K pack — whose Zora rock/ground
@@ -664,11 +665,11 @@ that survived it WAS NOT A RENDERER DEFECT AT ALL. It was a
         // only the pack differing: near ground d11 0.811 -> 0.977, rock walls d3 0.853 -> 0.921; and
         // over d3's EXCLUSIVE pixels (those no translucent draw overlays) 1.002. Every opaque scene
         // surface at Zora is at parity vanilla-on-vanilla.
-        //   FALSIFIED, do not retry as causes of that deficit: (a) "[quote removed]"
-— the oracle's 27 scene draws already map 1:1 onto our 21 room + 6 waterfall
+        //   FALSIFIED, do not retry as causes of that deficit: (a) "a decal-layer draw we drop
+        //   entirely" — the oracle's 27 scene draws already map 1:1 onto our 21 room + 6 waterfall
         //   groups, and the exclusive-pixel ratios are 0.99-1.00, so there is no missing layer;
         //   (b) "ETC1 mip/LOD selection" and (c) "vertex-colour interpolation" — both would have to
-        //   act on the ground draw, which now measures 0.99. The "[quote removed]"
+        //   act on the ground draw, which now measures 0.99. The "non-monotonic depth banding"
         //   (0.92/0.69/0.83/0.77/...) that motivated all three was the pack's per-texture darkening
         //   sampled at different distances, not a depth-dependent shading error.
         // The channel writer now HARD-FAILS on a pack asymmetry so this cannot recur.
@@ -704,10 +705,10 @@ that survived it WAS NOT A RENDERER DEFECT AT ALL. It was a
         //   ACTOR draw: slot0 dir=+sunVec dif=light2Col amb=sceneAmbient;
         //               slot1 dir=-sunVec dif=light1Col amb=(0,0,0)  -> the `lit ? 1.0f` below.
         // Falsified there, do NOT re-chase:
-        //   - "[quote removed]": a SCENE slot's light diffuse
+        //   - "draws carrying matDif=(1,1,1) are lit differently": a SCENE slot's light diffuse
         //     is ZERO, so matDiffuse cannot contribute to any room draw whatever its value.
-        //   - "[quote removed]"
-: the PICA c80/c83 registers are VIEW space; mapped back
+        //   - "our light dirs (+-0.702,+-0.702,+-0.117) differ from the oracle's
+        //     (+-0.121,+-0.816,-+0.565)": the PICA c80/c83 registers are VIEW space; mapped back
         //     with right*x + up*y - fwd*z they equal ours to 3 decimals at BOTH scenes, and they
         //     track the same dayTime sun rotation the engine already computes.
         ubo.uAmbient[3] = ambGroup ? (lit ? 1.0f : gZelda3dAmbientLightCount) : 0.0f;
@@ -718,6 +719,20 @@ that survived it WAS NOT A RENDERER DEFECT AT ALL. It was a
         // CMB IsFragmentLighting (+0x00). The exact disabled branch supplies zero for both
         // fixed-function fragment colors; the enabled branch remains separately RE-partial.
         ubo.uPrimaryCtl[1] = grp.fragmentLighting ? 1.0f : 0.0f;
+        // PICA fixed-function fragment lighting's per-slot payload. Reports zero usable slots until
+        // a producer publishes the 0x60-byte runtime light records (see
+        // fast/zelda3d_fragment_lighting.h), which is what keeps FRAGMENT_SECONDARY at the
+        // deliberate black it has always been instead of a guessed flat specular.
+        Zelda3DFragmentLightMaterial fragMaterial = {};
+        fragMaterial.fragmentLighting = grp.fragmentLighting;
+        for (int k = 0; k < 3; k++) {
+            fragMaterial.emission[k] = grp.matEmission[k];
+            fragMaterial.ambient[k] = grp.matAmbient[k];
+            fragMaterial.diffuse[k] = grp.matDiffuse[k];
+            fragMaterial.specular0[k] = grp.matSpecular0[k];
+            fragMaterial.specular1[k] = grp.matSpecular1[k];
+        }
+        Zelda3DFragmentLighting::PackDraw(ubo, fragMaterial);
         // Per-light diffuse products for the vertex-lit sum (#153): matDiffuse * sceneLightColor.
         // Terrain materials bake matDiffuse=BLACK, so these are zero there and the light sum
         // reduces to the previously-verified ambient-only value. Alpha is different: CmbVShader
@@ -999,6 +1014,9 @@ that survived it WAS NOT A RENDERER DEFECT AT ALL. It was a
             // combiner, per-actor constant overrides, coordinator transforms, and alpha compare.
             // These fields are byte-compatible vec4/uvec4 blocks by construction (unified_ubo.h).
             memcpy(uu.common.uMatConst, ubo.uMatConst, sizeof(uu.common.uMatConst));
+            memcpy(uu.common.uFragCtl, ubo.uFragCtl, sizeof(uu.common.uFragCtl));
+            memcpy(uu.common.uFragGlobalAmbient, ubo.uFragGlobalAmbient, sizeof(uu.common.uFragGlobalAmbient));
+            memcpy(uu.common.uFragLight, ubo.uFragLight, sizeof(uu.common.uFragLight));
             memcpy(uu.common.uSheen, ubo.uSheen, sizeof(uu.common.uSheen));
             memcpy(uu.common.uTex0Xf, ubo.uTex0Xf, sizeof(uu.common.uTex0Xf));
             memcpy(uu.common.uTex1Xf, ubo.uTex1Xf, sizeof(uu.common.uTex1Xf));
@@ -1050,8 +1068,8 @@ that survived it WAS NOT A RENDERER DEFECT AT ALL. It was a
             // uvScroll is a shader INPUT like the fog window, and it is invisible in the per-group
             // `uv=` of an sgdump row (that is the group's own UV, not this draw's scroll). It drives
             // the OoT3D sky cloud band's .cmab rate (#28b) and is 0 for every other draw, so a
-            // capture without it cannot distinguish "[quote removed]" from "[quote removed]"
--- which is exactly the two cases a shader divergence looks alike.
+            // capture without it cannot distinguish "the band does not scroll" from "no draw asked
+            // it to scroll" -- which is exactly the two cases a shader divergence looks alike.
             // fragLit is here for the same reason: the corpus says which materials carry the
             // fragment-lighting flag, and only the draw list says which of them were actually drawn.
             fprintf(stderr,
