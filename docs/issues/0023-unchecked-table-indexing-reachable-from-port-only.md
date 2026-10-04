@@ -1,7 +1,21 @@
 # 0023 — unchecked table indexing reachable from port-only callers (audit)
 
-status: OPEN — 20 of 31 fixed as of 2026-10-04 (9 in the original 2026-08-13 pass, 11 since);
-the rest catalogued here, unfixed. Four original claims were REFUTED on evidence rather than fixed.
+status: PAUSED by user directive 2026-10-04 — the randomizer is not the product and this line
+is closed as unfixed rather than finished. 20 of 31 were fixed before the pause (9 in the
+original 2026-08-13 pass, 11 since) and four original claims were REFUTED on evidence rather
+than fixed; both results stand and neither is being pursued further. Everything below is
+parked deliberately, not overlooked. Remaining rows, if the line is ever reopened:
+  * EnPst_FollowSchedule, and the three randomizer save-JSON edge cases (GetDungeon's
+    dungeonId >= 2^32 truncation; EntranceHints/hint trial-name forwarding; Trials'
+    uninitialised nameKey on non-trial entries).
+  * libultraship DisplayListFactory: an uninitialised Gfx pushed as a display command when
+    ClipRatio N is outside 1..6, LightColor N outside 1..8, or LoadTextureBlock Size outside
+    0..3 -- stack garbage becomes a render command, so it is silent rather than a crash; and
+    std::string constructed from a null Attribute() at four sites.
+  * EnBoom_Destroy leaks its blure effect and quad collider when GET_PLAYER is NULL, because
+    the cleanup sits inside the player check.
+  * Boss06_UpdateDamage and the curtain cutscene still dereference sIgosInstance, which is
+    only safe because Init now refuses a non-EnKnight parent before assigning it.
 found by: a 33-agent audit run after the SAME bug was found twice in one day by accident
 
 ## The category
@@ -154,8 +168,8 @@ Recording these because a refuted row is a result, not a gap, and because each o
 | `2ship/src/overlays/actors/ovl_En_Pst/z_en_pst.c:643` | EnPst_FollowSchedule | crash | high | ActorViewer / DebugConsole `spawn` of ACTOR_EN_PST with any Params outside 0..4. |
 | `Shipwright/soh/soh/Enhancements/randomizer/SeedContext.cpp:554` | Rando::Context::GetSeedTexture | crash | medium | Port-only file-select seed-hash display. soh/src/overlays/gamestates/ovl_file_choose/z_file_choose.c:327-328 calls `GetSeedTexture(Save_GetSaveMetaInfo(this->selectedFileIndex)->seedHash[i])` — every  |
 | `Shipwright/soh/soh/Enhancements/randomizer/randomizer_entrance.c:244` | Entrance_Init | corruption | high | `entranceOverrides` is `Randomizer_GetEntranceOverrides()`, i.e. `entranceCtx->entranceOverrides`, which SaveManager.cpp:195-204 fills field-by-field from the save JSON: `LoadData("index", entranceCtx |
-| `Shipwright/soh/soh/Enhancements/randomizer/dungeon.cpp:199` | Dungeons::GetDungeon | corruption | medium | SaveManager.cpp:243-247 — `LoadArray("masterQuestDungeons"[quote removed]"", dungeonId); randoContext->GetDungeon(dungeonId)->SetMQ(); })`. Both `dungeonI |
-| `Shipwright/soh/soh/Enhancements/randomizer/trial.cpp:47` | Trials::GetTrial | corruption | high | SaveManager.cpp:250-254 — `LoadArray("requiredTrials"[quote removed]"", trialId); randoContext->GetTrial(trialId)->SetAsRequ |
+| `Shipwright/soh/soh/Enhancements/randomizer/dungeon.cpp:199` | Dungeons::GetDungeon | corruption | medium | SaveManager.cpp:243-247 — `LoadArray("masterQuestDungeons", mqDungeonCount, [&](size_t i) { size_t dungeonId; LoadData("", dungeonId); randoContext->GetDungeon(dungeonId)->SetMQ(); })`. Both `dungeonI |
+| `Shipwright/soh/soh/Enhancements/randomizer/trial.cpp:47` | Trials::GetTrial | corruption | high | SaveManager.cpp:250-254 — `LoadArray("requiredTrials", randoContext->GetOption(RSK_TRIAL_COUNT).Get(), [&](size_t i) { size_t trialId; LoadData("", trialId); randoContext->GetTrial(trialId)->SetAsRequ |
 | `Shipwright/soh/soh/Enhancements/randomizer/item_list.cpp:476` | Rando::StaticData::RetrieveItem | crash | high | Console command `give_item randomizer <n>` — debugconsole.cpp:396: `getItemEntry = Rando::StaticData::RetrieveItem((RandomizerGet)std::stoi(args[2])).GetGIEntry_Copy();`. `args[2]` is user-typed text  |
 | `Shipwright/soh/src/zelda3d/repl/commands/save_player_state.cpp` | `HandleEventFlag` — `eventflag` command | corruption | high | REPL command handler (a port-only caller): `eventflag 0x1000` from tools/zelda3d_repl.py. The focused owner now rejects values outside the engine's 0..223 event-check range before calling the shipping flag API. |
 | `Shipwright/soh/src/zelda3d/repl/commands/item_equipment.cpp` | `Zelda3D_ReplItemEquipmentCommand` — `boots` command | wrong-behaviour | high | REPL command handler (a port-only caller): the old `boots 100` path set currentBoots = 99, so the next Player_SetBootData read outside sBootData. The focused owner now bounds the three equippable boot values before mutation. |
@@ -166,11 +180,11 @@ Recording these because a refuted row is a result, not a gap, and because each o
 
 | site | symbol | guard found | why it is safe |
 | --- | --- | --- | --- |
-| `Shipwright/soh/src/code/z_scene.c` | Object_Spawn | Shipwright/soh/src/boot/z_std_dma.c:437 (DmaMgr_SendRequest1 | The claim's stated failure mode is falsified by the port's own code. (1) The "[quote removed]" half — "[quote removed]"
-
-
-
-
+| `Shipwright/soh/src/code/z_scene.c` | Object_Spawn | Shipwright/soh/src/boot/z_std_dma.c:437 (DmaMgr_SendRequest1 | The claim's stated failure mode is falsified by the port's own code. (1) The "sooner in practice" half — "walk status[num].segment past spaceEnd so th |
+| `Shipwright/soh/src/code/z_scene_table.c` | Scene_SetTransitionForNextEntrance |  | Refuted on reachability (criterion 3), not on a guard — the read at z_scene_table.c:107 is genuinely unchecked. But: (a) the claimed reachability is f |
+| `Shipwright/soh/soh/Enhancements/randomizer/randomizer_entrance.c` | Entrance_SceneAndSpawnAre | Shipwright/soh/src/overlays/actors/ovl_player_actor/z_player | The function genuinely lacks a bounds check, but the claim's reachability argument is refuted on two independent grounds. (1) Its stated mechanism is  |
+| `Shipwright/soh/src/zelda3d/player/player_repl.cpp` + `player_draw.cpp` | linkjointdump command/capture | Shipwright/soh/include/z64player.h:382 (LIMB_BUF_COUNT ALIGN | Premise is wrong: Player's jointTable is NOT arena-allocated. z_player.c:11175 calls SkelAnime_InitLink(..., 9, this->jointTable, this->morphTable, PL |
+| `Shipwright/libultraship/src/fast/resource/factory/VertexFactory.cpp` | Fast::ResourceFactoryXMLVertexV0::ReadResource | Shipwright/libultraship/src/ship/resource/ResourceLoader.cpp | Refuted on structure + scope, though not on absolute impossibility.
 
 (1) STRUCTURAL GUARANTEE ON THE PATH THAT ACTUALLY EXISTS. The only route by whic |
 
