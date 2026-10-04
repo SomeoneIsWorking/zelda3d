@@ -92,7 +92,7 @@ set(SPDLOG_MIN_CUTOFF SPDLOG_LEVEL_TRACE CACHE STRING "cutoff at trace")
 # halt_on_error=0 does NOT work without this flag; it is silently ignored, which reads as "there was
 # only one error". Default behaviour is unchanged: without halt_on_error the run still stops at the
 # first report.
-set(ZELDA3D_SANITIZE "" CACHE STRING "[quote removed]")
+set(ZELDA3D_SANITIZE "" CACHE STRING "Sanitizer to build with (e.g. address, undefined); empty = none")
 if(NOT ZELDA3D_SANITIZE STREQUAL "")
     message(STATUS "Building with -fsanitize=${ZELDA3D_SANITIZE} (recoverable)")
     add_compile_options(-fsanitize=${ZELDA3D_SANITIZE} -fsanitize-recover=${ZELDA3D_SANITIZE}
@@ -206,11 +206,11 @@ if (CMAKE_SYSTEM_NAME STREQUAL "Windows")
 
     if(NOT CMAKE_TOOLCHAIN_FILE OR NOT EXISTS "${CMAKE_TOOLCHAIN_FILE}")
         message(FATAL_ERROR
-            "[quote removed]"
-            "[quote removed]"
-            "[quote removed]")
+            "Windows builds require a user-owned vcpkg toolchain. "
+            "Run ./run.sh --bootstrap-check for the exact install command, set VCPKG_ROOT, "
+            "and configure through ./run.sh; Zelda3D never downloads or installs packages silently.")
     endif()
-    message(STATUS "[quote removed]")
+    message(STATUS "Windows vcpkg triplet: ${VCPKG_TARGET_TRIPLET}")
     if (CMAKE_C_COMPILER_LAUNCHER MATCHES "ccache|sccache")
         set(CMAKE_MSVC_DEBUG_INFORMATION_FORMAT Embedded)
     endif()
@@ -340,6 +340,14 @@ if(NOT EXISTS "${ZELDA3D_LUCENT_SOURCE}/CMakeLists.txt")
 endif()
 set(LUCENT_BUILD_ZIP ON CACHE BOOL "Build shared bounded ZIP support" FORCE)
 set(LUCENT_BUILD_TESTS OFF CACHE BOOL "Lucent tests belong to its own repository" FORCE)
+
+# The product keeps the environment variable names its own documentation, .env and REPL already use.
+# Lucent reads <prefix>LUCENT_DEBUG and <prefix>LUCENT_LOG_FILE by default; these two are the
+# documented build-time rename, which is the ONLY order-free way to do it -- a runtime setter cannot
+# recover a line already dropped by a static initialiser that logged before it ran. So a diagnostic
+# emitted before main() is gated by the same variable as one emitted after it.
+set(LUCENT_CHANNEL_ENV "ZELDA3D_LOG" CACHE STRING "Channel-list variable for the zelda3d logger")
+set(LUCENT_LOG_FILE_ENV "ZELDA3D_LOG_FILE" CACHE STRING "Log-file variable for the zelda3d logger")
 add_subdirectory("${ZELDA3D_LUCENT_SOURCE}" "${CMAKE_BINARY_DIR}/lucent")
 add_subdirectory(${ZELDA3D_SHIPWRIGHT_DIR}/cmb3d ${CMAKE_BINARY_DIR}/cmb3d)
 

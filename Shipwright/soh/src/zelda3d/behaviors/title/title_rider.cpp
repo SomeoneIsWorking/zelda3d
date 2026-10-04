@@ -18,7 +18,7 @@ void Zelda3D_PathFollowUpdate(float pos[3], int16_t* yaw, float* speed_xz, const
 void Zelda3D_ActorMoveXZByYawSpeed(float pos[3], int16_t yaw, float speed_xz);
 // EnHorse state-transition helpers (z_en_horse.c) — file-scope-visible (not static) but not
 // declared in z_en_horse.h; forward-declared here the same way zelda3d.c exposes other
-// "[quote removed]" primitives (see e.g. Zelda3D_TitleCamEnabled in title_activity.cpp).
+// "was static, now shared" primitives (see e.g. Zelda3D_TitleCamEnabled in title_activity.cpp).
 void EnHorse_MountedGallopReset(EnHorse* horse);
 void EnHorse_MountedTrotReset(EnHorse* horse);
 void EnHorse_StartMountedIdleResetAnim(EnHorse* horse);
@@ -234,7 +234,7 @@ void TitleRider::applyToActor(PlayState* play, Actor* actor) {
     const int funcIdx = RiderCsFuncIdx(mCueAction);
     if (funcIdx == 3 || funcIdx == 5) {
         // `log rider 1`: transition diagnosis (see the Move branch's twin below).
-        Z3D_LOG(RIDER,
+        Z3D_LOG(SOH_RIDER,
                 "REARING funcIdx=%d cutsceneAction(before)=%d animIdx(before)=%d action=%d "
                 "animFrame=%.2f riderPos=(%.1f,%.1f,%.1f) playerPos=(%.1f,%.1f,%.1f)\n",
                 funcIdx, (int)horse->cutsceneAction, (int)horse->animationIdx, (int)horse->action,
@@ -305,7 +305,7 @@ void TitleRider::applyToActor(PlayState* play, Actor* actor) {
     if (funcIdx == 1 || funcIdx == 4) {
         // `log rider 1`: catch who stomps animationIdx between our per-frame calls (the mounted-Link
         // stand-pose diagnosis: Player reads idx=REARING while this branch sets GALLOP).
-        Z3D_LOG(RIDER,
+        Z3D_LOG(SOH_RIDER,
                 "MOVE funcIdx=%d cutsceneAction(before)=%d animIdx(before)=%d action=%d "
                 "pos=(%.1f,%.1f,%.1f) animFrame=%.2f\n",
                 funcIdx, (int)horse->cutsceneAction, (int)horse->animationIdx, (int)horse->action,
