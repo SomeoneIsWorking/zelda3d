@@ -35,8 +35,8 @@ lost. **Re-derive, do not repair.** Nothing here needs a hand-built `system.dat`
 
 ## The stale-state diagnosis is REFUTED by the file's own header (2026-09-29)
 
-The section below concludes the on-disk state is "[quote removed]"
-, and reasons from that that it "cannot simply
+The section below concludes the on-disk state is "an *unmarked predecessor* ... written by an
+incompatible build ... genuinely stale, not misnamed", and reasons from that that it "cannot simply
 be re-made". **Both halves of that are wrong, and the file says so.**
 
 `scratch/raw/fd2-oracle-fixed.state` is a `CSTHeader` (`Azahar/src/core/savestate.cpp:25-34`), whose
@@ -67,14 +67,14 @@ things.
 **Consequences, stated as limits rather than as a fix.** The state is the right title at the right
 revision, so the `archive_exception` is a real serialization failure of unmeasured cause --
 truncation, an object-graph change from an un-bumped contract, or something else. It is NOT the
-version story this issue told, so "[quote removed]" is
+version story this issue told, so "it cannot simply be re-made because the build moved on" is
 **withdrawn**: the premise it rested on does not hold. Re-test the load and read the real exception
 before spending anything else here.
 
 **And the reason was unobservable, which is a defect of its own.** `LoadStateFile` called
 `Core::System::LoadStateBuffer` with no `try`/`catch`, so the exception escaped, `std::terminate`
 fired, and the oracle died **printing nothing** -- taking every measurement taken in that session
-with it. That is why this issue could only ever say "[quote removed]": the process had no chance
+with it. That is why this issue could only ever say "it kills the oracle": the process had no chance
 to say why. `tools/soh3d_harness/oracle_state_storage.cpp` now owns the boundary, returns a typed
 `StateLoadResult` with a greppable `reason` (`unreadable` / `incompatible` / `error:<what()>`), and
 keeps the session alive so the failure becomes a measurement. The one other call site,
@@ -237,7 +237,7 @@ Added explicit SOH3D_HARNESS_NO_CAPTURE=1 diagnostic mode in the first-party har
 ### Note (2026-09-12)
 The libretro Azahar dependency now has a maintained fork and immutable source declaration at
 `tools/soh3d_harness/AZAHAR_SOURCE.toml` (`SomeoneIsWorking/azahar`, revision
-`0de1e9d7ab2aff3d980ec9056966e85f4c0ba345`). The fork carries the six harness RPC/oracle commits
+`91e7bb30117da915a7dbdf6a13093afeb324a0a0`). The fork carries the six harness RPC/oracle commits
 and the applied memory, PICA, software-rasterizer, logging, and custom-texture probes that were
 previously described as a re-applied patch stack. The separate GPU blit logger remains only in the
 existing dirty checkout and is not part of this pinned branch.
