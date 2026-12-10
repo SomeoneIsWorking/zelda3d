@@ -199,7 +199,7 @@ unsigned long long Zelda3D::LinkMidMask::compute(Player* player) const {
             break; // Fairy Slingshot
         // The table resolves the ocarina/slingshot tangle above, and CONFIRMS the earlier visual
         // finding rather than contradicting it: RhOot's child value is 18 and mid 18 was isolated in
-        // game as "[quote removed]" -- the Ocarina of Time is the
+        // game as a hand holding a blue instrument with finger holes -- the Ocarina of Time is the
         // blue one. So 18 was always an ocarina, just the wrong ocarina to use for everything.
         // RhOcarina's child value is 17 (the Fairy Ocarina) and RhBowSlingshot's is 19.
         case PLAYER_MODELTYPE_RH_OCARINA:
@@ -227,7 +227,7 @@ unsigned long long Zelda3D::LinkMidMask::compute(Player* player) const {
     // when the child has no Kokiri sword on B — and without it a swordless child wears a sword he has
     // never picked up. Ported from OoT3D `0x004c70c4` (oot3d-decomp/docs/player_draw_impl_located.md),
     // whose fallback table at `0x0053c4b8` is byte-for-byte N64's two rows commented
-    // "[quote removed]" in `sSheathWithSwordDLs` (z_player_lib.c:212-223) — `-1` there is the
+    // "(child, no sword)" in `sSheathWithSwordDLs` (z_player_lib.c:212-223) — `-1` there is the
     // draw-nothing sentinel, and its Deku row's mesh id 13 is exactly our LINK_MID(13).
     //
     // N64 (z_player_lib.c:1420-1441) is TWO rules, not one:

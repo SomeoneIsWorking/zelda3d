@@ -42,7 +42,7 @@ extern "C" int Zelda3D_PlayerDrawImpl(PlayState* play, Actor* actor) {
     u8 tint[3];
     // The general OoT3D Link body replacement is still WIP and stays gated behind ZELDA3D_LINK
     // (default off) for ordinary on-foot gameplay. The MOUNTED case is scoped ON unconditionally:
-    // it is not a toggle for "[quote removed]" (the no-gates rule bans exactly that) — it is a
+    // it is not a toggle for "N64-original vs 3DS" (the no-gates rule bans exactly that) — it is a
     // code-level narrowing of an already-3DS-default feature to the one state (horseback) that is
     // verified correct (position sync via the native z_player.c mount code + the groundOff fix
     // above). Riding N64-blocky-Link floating off Epona is the reported bug; this closes it without
@@ -101,7 +101,7 @@ extern "C" int Zelda3D_PlayerDrawImpl(PlayState* play, Actor* actor) {
     }
     gZelda3dLogicFrame = (int)play->gameplayFrames; // logic-frame clock for the walk-stop synthetic morph
     // #16c: in FIRST-PERSON (C-up) the camera eye sits AT Link's head bone, so drawing the 3DS body
-    // renders the head mesh around/in front of the camera — "[quote removed]". Vanilla OoT
+    // renders the head mesh around/in front of the camera, so the view is from inside his head. Vanilla OoT
     // hides the head/torso here via Player_OverrideLimbDrawGameplayFirstPerson (z_player.c ~12576),
     // selected when `unk_6AD != 0` AND the projected head is in front of the camera (projHead.z<-4).
     // The 3DS draw path has no per-limb override, so suppress the WHOLE body in first-person (held
@@ -262,7 +262,7 @@ extern "C" int Zelda3D_PlayerDrawImpl(PlayState* play, Actor* actor) {
         if (gZelda3dAnimDebug) {
             // Log on CHANGE (plus the first time), not every 30th frame. The interesting event here is
             // the CLIP SELECTION changing; a fixed 1-in-30 sample can miss a switch entirely and then
-            // reads as "[quote removed]", which is the failure mode where a diagnostic quietly
+            // reads as "it never changed", which is the failure mode where a diagnostic quietly
             // becomes evidence for the wrong conclusion. Frame/speed still advance every frame and are
             // not worth a line each.
             static const char* sLastOtr = nullptr;
@@ -487,7 +487,7 @@ extern "C" int Zelda3D_PlayerDrawImpl(PlayState* play, Actor* actor) {
     // Player_PostLimbDrawGameplay at the HEAD limb (z_player_lib.c) inside Player_DrawGameplay,
     // which z_player.c SKIPS when this replacement draws — so without this focus.pos goes STALE
     // and the first-person (C-up) camera, which reads Actor_GetFocus()->pos, snaps to where the
-    // head USED to be (#16 reopen: "[quote removed]"). Same
+    // head USED to be (#16 reopen: the first-person camera moved to the wrong place with the 3DS Link). Same
     // mechanism/pattern as the #6 held-actor hand anchor above: take the posed head bone origin
     // (childlink_v2 OoT3D bone 11 — the HEAD; eyes/mouth bind there, Y~=3226. b10 is the extra
     // CHEST bone at Y~=2665, NOT the head — see zelda3d_link_bonecorr.inc spine-shift fix) in
@@ -533,7 +533,7 @@ extern "C" int Zelda3D_PlayerDrawImpl(PlayState* play, Actor* actor) {
 // `linkanim`-forced climb clip), plus the resolved CSAB name. groundOff = -(lowest visible posed
 // vertex Y); the draw lands that lowest vertex on actor.world.pos.y. If a climb pose's lowest point
 // is NOT the feet (knees/tucked foot), groundOff differs from idle and the WHOLE body is shoved
-// up/down for the same actor.y — the suspected "[quote removed]" mechanism. Uses the
+// up/down for the same actor.y — the suspected mechanism of the upward teleport while climbing. Uses the
 // real per-frame mid-mask so it matches the live draw. Returns groundOff; writes the CSAB to outCsab.
 float Zelda3D::PlayerBehavior::groundDiag(PlayState* play, const char** outCsab) {
     Player* player = GET_PLAYER(play);

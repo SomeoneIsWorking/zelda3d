@@ -464,7 +464,7 @@ extern "C" int Zelda3D_TitleCsCamera(float frame, float eye[3], float at[3],
     // INCLUSIVE bounds. Segments are contiguous inclusive ranges (0,299)(300,929)... . The old
     // strict `s.start < frame < s.end` dropped BOTH seam frames of every boundary (299 AND 300, ...)
     // to the caller's fixed static-default camera — a jarring per-seam camera jump (the title-demo
-    // "everything looks broken, only bisectable frame by frame" report; 7 seams x 2 frames).
+    // report that everything looked broken and could only be bisected frame by frame; 7 seams x 2 frames).
     //
     // VERIFIED correct against the oracle's REAL view direction (the at-eye vector @0x005BE6D4+0x24,
     // decompiled in oot3d-decomp/title_basis_writer_jit_solved.md — NOT the +0x0C RIGHT vector an
