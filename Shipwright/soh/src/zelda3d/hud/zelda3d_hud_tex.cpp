@@ -485,8 +485,8 @@ static bool Zelda3dRomSprite(const char* romfsPath, int sx, int sy, int sw, int 
     if (atlas == nullptr || aw <= 0 || ah <= 0)
         return false;
     // The atlas may be the ROM's own texels OR a hi-res pack replacement of the same image (the
-    // pack is optional and is preferred when present -- user directive 2026-07-29: "[quote removed]"
-). Sprite rects are authored in ROM space, so scale them to whatever came
+    // pack is optional and is preferred when present -- user directive 2026-07-29: HD textures are
+    // used when available). Sprite rects are authored in ROM space, so scale them to whatever came
     // back. Non-integer scales are fine; the crop is computed per axis and the sprite simply comes
     // out at the pack's resolution.
     int nw = 0, nh = 0;

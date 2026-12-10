@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Xbox face-button glyph: X (blue). SLIGHTLY-3D variant (user request 2026-07-30: "subtle looks
-     fine but make it slightly 3d"). Depth comes from four cues, all kept clear of the letter so
+<!-- Xbox face-button glyph: X (blue). SLIGHTLY-3D variant (user request 2026-07-30: the subtle look
+     is fine, made slightly 3D). Depth comes from four cues, all kept clear of the letter so
      legibility survives at HUD size: a radial dome gradient lit from upper-left, a darker rim with a
      brighter bevel ring inside it, a soft inner shadow along the BOTTOM edge (ambient occlusion), and a
      TIGHT specular ellipse high on the face. The rejected "glossy" candidate used a broad sheen that

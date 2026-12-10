@@ -82,7 +82,7 @@ extern "C" int Zelda3D_PlayerDrawImpl(PlayState* play, Actor* actor) {
     // MEASURED (Kokiri ladder, child): nml_Fclimb_upL bone1 tY 4772->6272 and upR 6272->7772, i.e.
     // +1500 local (+15 world) per rung — exactly what the engine also adds to world.pos.y — and the
     // next upL restarts its track at 4772, a -30 world-unit snap. Drawn unpinned that is the
-    // user-reported "[quote removed]".
+    // user-reported float off the ladder and reset on each clip loop.
     {
         // The Link rig carries its root motion on bone 1 (bone 0 is the skeleton root at the
         // origin); same bone the mounted-seat anchor reads as the root joint
@@ -436,7 +436,7 @@ extern "C" int Zelda3D_PlayerDrawImpl(PlayState* play, Actor* actor) {
     // The yOffset term is LOAD-BEARING for the ledge climb (#79): z_player.c hides the one-frame
     // `world.pos.y += yDistToLedge` jump behind `shape.yOffset -= yDist*100` (z_player.c:5002-5005,
     // decayed by Math_StepToF(&yOffset,0,150) at :10639). Omitting it here made the ledge mount a
-    // visible TELEPORT — the user-reported "climb warp-up".
+    // visible TELEPORT — the user-reported warp at the top of a climb.
     Matrix_Translate(actor->world.pos.x, actor->world.pos.y + actor->shape.yOffset * actor->scale.y, actor->world.pos.z,
                      MTXMODE_NEW);
     Matrix_RotateY(BINANG_TO_RAD(actor->shape.rot.y), MTXMODE_APPLY);
