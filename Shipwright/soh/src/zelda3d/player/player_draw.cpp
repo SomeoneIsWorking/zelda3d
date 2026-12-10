@@ -101,7 +101,7 @@ extern "C" int Zelda3D_PlayerDrawImpl(PlayState* play, Actor* actor) {
     }
     gZelda3dLogicFrame = (int)play->gameplayFrames; // logic-frame clock for the walk-stop synthetic morph
     // #16c: in FIRST-PERSON (C-up) the camera eye sits AT Link's head bone, so drawing the 3DS body
-    // renders the head mesh around/in front of the camera — "you see inside his head". Vanilla OoT
+    // renders the head mesh around/in front of the camera, so the view is from inside his head. Vanilla OoT
     // hides the head/torso here via Player_OverrideLimbDrawGameplayFirstPerson (z_player.c ~12576),
     // selected when `unk_6AD != 0` AND the projected head is in front of the camera (projHead.z<-4).
     // The 3DS draw path has no per-limb override, so suppress the WHOLE body in first-person (held
@@ -487,7 +487,7 @@ extern "C" int Zelda3D_PlayerDrawImpl(PlayState* play, Actor* actor) {
     // Player_PostLimbDrawGameplay at the HEAD limb (z_player_lib.c) inside Player_DrawGameplay,
     // which z_player.c SKIPS when this replacement draws — so without this focus.pos goes STALE
     // and the first-person (C-up) camera, which reads Actor_GetFocus()->pos, snaps to where the
-    // head USED to be (#16 reopen: "3DS Link first-person camera moves to the wrong place"). Same
+    // head USED to be (#16 reopen: the first-person camera moved to the wrong place with the 3DS Link). Same
     // mechanism/pattern as the #6 held-actor hand anchor above: take the posed head bone origin
     // (childlink_v2 OoT3D bone 11 — the HEAD; eyes/mouth bind there, Y~=3226. b10 is the extra
     // CHEST bone at Y~=2665, NOT the head — see zelda3d_link_bonecorr.inc spine-shift fix) in
@@ -533,7 +533,7 @@ extern "C" int Zelda3D_PlayerDrawImpl(PlayState* play, Actor* actor) {
 // `linkanim`-forced climb clip), plus the resolved CSAB name. groundOff = -(lowest visible posed
 // vertex Y); the draw lands that lowest vertex on actor.world.pos.y. If a climb pose's lowest point
 // is NOT the feet (knees/tucked foot), groundOff differs from idle and the WHOLE body is shoved
-// up/down for the same actor.y — the suspected "teleports upward while climbing" mechanism. Uses the
+// up/down for the same actor.y — the suspected mechanism of the upward teleport while climbing. Uses the
 // real per-frame mid-mask so it matches the live draw. Returns groundOff; writes the CSAB to outCsab.
 float Zelda3D::PlayerBehavior::groundDiag(PlayState* play, const char** outCsab) {
     Player* player = GET_PLAYER(play);

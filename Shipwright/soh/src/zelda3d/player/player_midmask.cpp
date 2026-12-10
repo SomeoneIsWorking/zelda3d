@@ -199,7 +199,7 @@ unsigned long long Zelda3D::LinkMidMask::compute(Player* player) const {
             break; // Fairy Slingshot
         // The table resolves the ocarina/slingshot tangle above, and CONFIRMS the earlier visual
         // finding rather than contradicting it: RhOot's child value is 18 and mid 18 was isolated in
-        // game as "a hand holding a BLUE instrument with finger holes" -- the Ocarina of Time is the
+        // game as a hand holding a blue instrument with finger holes -- the Ocarina of Time is the
         // blue one. So 18 was always an ocarina, just the wrong ocarina to use for everything.
         // RhOcarina's child value is 17 (the Fairy Ocarina) and RhBowSlingshot's is 19.
         case PLAYER_MODELTYPE_RH_OCARINA:
