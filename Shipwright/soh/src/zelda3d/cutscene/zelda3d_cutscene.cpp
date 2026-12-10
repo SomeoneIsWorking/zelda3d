@@ -545,7 +545,7 @@ extern "C" int Zelda3D_TitleCsFrame(void) { return sFrame; }
 // once per TWO engine frames (sTickParity): parity==0 right after an increment (first engine frame
 // of cs frame sFrame -> 0.0), parity==1 on the hold tick (second engine frame -> 0.5). Lets 60fps
 // consumers (camera spline eval, rider render position) interpolate between 30fps cs ticks instead
-// of stepping — the user-visible "everything jitters at half rate" fix (kanban #149).
+// of stepping — the fix for everything visibly jittering at half rate (kanban #149).
 extern "C" float Zelda3D_TitleCsSubframe(void) { return sTickParity ? 0.5f : 0.0f; }
 extern "C" void Zelda3D_TitleCsSetFrame(int frame) {
     sFrame = frame; // no wrap — the cs is one continuous script (see Zelda3D_TitleCsAdvance)
